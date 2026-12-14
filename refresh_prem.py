@@ -5,6 +5,10 @@ Canonical copy lives in lfc_deploy; deploy_lfc.ps1 copies it into the repo so a
 "git reset --hard origin/main" can never revert it mid-deploy.
 
 Owns:  prem.html -> var LFC_DATA={...}   and   prem_news.json
+Layout, CSS and behaviour outside that blob are not rewritten. A regex
+replaces only the LFC_DATA statement, so an iPhone layout change in
+prem.html survives this refresh and the GitHub Actions "Refresh PL Data"
+workflow. deploy_lfc.ps1 / lfc_deploy / build_lfc.py live outside this repo.
 
 Two rules this file exists to enforce:
  1. Never blank squad[i][6] (the API-Football headshot id baked by build_lfc.py).

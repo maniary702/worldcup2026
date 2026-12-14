@@ -530,13 +530,88 @@
   .stbox{background:var(--field);border:1px solid var(--line);border-radius:11px;padding:8px 4px;text-align:center}
   .stbox b{display:block;font-size:16px;font-weight:900;line-height:1}
   .stbox span{font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);font-weight:800;margin-top:3px;display:block}
+  /* ===== iPhone / touch layout =====
+     Desktop (fine pointer) keeps the rules above. Touch screens — a narrow
+     iPhone and a wider unfolded one, portrait and landscape — pick up the
+     blocks below. Safe-area padding is a no-op where the inset is 0. */
+  :root{color-scheme:dark}
+  html.light{color-scheme:light}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .hd-id{min-width:0}
+  .hd h1,.hd .sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .scr .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  table.lg th.club,table.ucl th.club{text-align:left}
+  .tscroll,.uclwrap{display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .ical{background:var(--field);border:1px solid var(--line2);color:var(--text);border-radius:16px;padding:6px 13px;font-weight:800;font-size:11.5px;cursor:pointer}
+  .colhint{display:none}
+  header{padding:calc(12px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 12px calc(12px + env(safe-area-inset-left,0px))}
+  .wrap{padding-left:calc(12px + env(safe-area-inset-left,0px));padding-right:calc(12px + env(safe-area-inset-right,0px));padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+  .pick{padding:calc(28px + env(safe-area-inset-top,0px)) calc(22px + env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) calc(22px + env(safe-area-inset-left,0px))}
+  .mmcard{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))}
+  @media(max-width:559px){
+    nav.tabs{padding-left:calc(4px + env(safe-area-inset-left,0px));padding-right:calc(4px + env(safe-area-inset-right,0px))}
+  }
+  @media(min-width:560px){
+    nav.tabs{bottom:calc(14px + env(safe-area-inset-bottom,0px));padding-bottom:6px}
+    .fabs{right:calc(50% - 340px + 12px);bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  }
+  @media(pointer:coarse){
+    .hd .share,.hd .tmode,.apibtn,.dnav button,.mmx,.fab{flex-shrink:0}
+    .hd .share{min-height:44px;padding:10px 14px;display:inline-flex;align-items:center}
+    .hd .tmode,.apibtn,.dnav button,.mmx,.fab{width:44px;height:44px}
+    .mmx{top:8px;right:calc(8px + env(safe-area-inset-right,0px))}
+    .mmcard{padding-top:52px}
+    .teambar select,.pick select,.srch,.api-panel input{font-size:16px;min-height:44px}
+    .api-panel input{max-width:100%}
+    .chips button,.mtabs button,.umd button,.rtabs button,.lbar button,.ptick button,.ical{
+      min-height:44px;padding-top:10px;padding-bottom:10px}
+    .dcell{min-height:48px;min-width:48px}
+    nav.tabs button{min-height:44px}
+    nav.tabs button .nl{font-size:11px}
+    nav.tabs button .ni{font-size:20px}
+    .fixwrap.clk,.lmc{min-height:44px}
+    table.lg td,table.ucl td{padding-top:13px;padding-bottom:13px}
+  }
+  /* Narrow phone: points, goal difference and form stay on screen.
+     Wins, draws, losses and goals are on the club you tap. */
+  @media(pointer:coarse) and (max-width:520px){
+    nav.tabs{justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;gap:0}
+    nav.tabs::-webkit-scrollbar{display:none}
+    nav.tabs button{flex:0 0 auto;min-width:68px;scroll-snap-align:center;padding:6px 8px 4px}
+    table.lg .opt,table.ucl .opt{display:none}
+    table.lg{font-size:14px}
+    table.ucl{font-size:14px;min-width:0}
+    .colhint{display:block;margin:8px 0 0;font-size:12px;font-weight:600;color:var(--mut);line-height:1.4}
+    table.lg th,table.ucl th{font-size:11px}
+    table.lg td,table.ucl td{padding-top:12px;padding-bottom:12px}
+    table.ucl td.tm{max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+    .miniform i{width:8px;height:8px}
+    .rr{flex-wrap:wrap}
+    .rr .rga{white-space:normal}
+    .api-panel.open{flex-direction:column;align-items:stretch}
+    .api-panel input{width:100%}
+    .prow{flex-wrap:wrap}
+    .prow .k{min-width:0}
+  }
+  /* Short landscape: the floating tab pill and a tall header leave no room for the table. */
+  @media(pointer:coarse) and (max-height:500px){
+    header{padding-top:calc(4px + env(safe-area-inset-top,0px));padding-bottom:4px}
+    .hd .crest{width:32px;height:32px}
+    .hd .sub{display:none}
+    .teambar{margin-top:4px;position:relative}
+    .teambar label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .wrap{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+    nav.tabs{bottom:0;left:0;right:0;max-width:none;border-radius:0;border-left:0;border-right:0;box-shadow:none;
+      padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}
+    .fabs{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  }
 </style>
 </head>
 <body>
 <header>
   <div class="hd">
     <div class="crest"><img id="hcrest" src="" alt=""/></div>
-    <div>
+    <div class="hd-id">
       <h1 id="htitle">Premier League</h1>
       <div class="sub" id="hsub">2026/27</div>
     </div>
@@ -1442,7 +1517,7 @@ var BUILD_TAG='Build 26 Aug 2026 v13 — live matchday, keyless ESPN feed, match
     if(last){h+='<div class="lab">Last result</div>'+rowFixture(last);}
     h+='</div>';
     h+='<div class="card"><h2>'+esc(tName(FT))+' — all Premier League games</h2>'+
-       '<div style="margin:-4px 0 8px"><button id="icsBtn" style="background:var(--field);border:1px solid var(--line2);color:var(--text);border-radius:16px;padding:6px 13px;font-weight:800;font-size:11.5px;cursor:pointer">📅 Add fixtures to your calendar</button></div>';
+       '<div style="margin:-4px 0 8px"><button id="icsBtn" class="ical">📅 Add fixtures to your calendar</button></div>';
     if(tf.length){for(var k=0;k<tf.length;k++)h+=rowFixture(tf[k]);}
     else h+='<div class="empty">Fixtures not released yet.</div>';
     h+='</div>';
@@ -1455,6 +1530,7 @@ var BUILD_TAG='Build 26 Aug 2026 v13 — live matchday, keyless ESPN feed, match
     if(played>0){
       h+='<div class="card"><h2>Premier League '+esc(M.season)+'</h2>'+tableHtml(rows)+
          '<div class="legend"><span class="eu">Top 5 (Europe)</span><span class="rel">Bottom 3</span></div>'+
+         '<p class="colhint">Tap a club for wins, draws, losses and goals.</p>'+
          '<div class="note" style="margin-top:8px">Live standings from the ESPN feed, reconciled with in-play results on this page.</div></div>';
     } else {
       h+='<div class="banner">⚽ '+esc(M.season)+' starts '+esc(fmtDate(parseKO(M.startDate)))+'. The live table fills in as games are played — here is how last season finished.</div>';
@@ -1468,20 +1544,20 @@ var BUILD_TAG='Build 26 Aug 2026 v13 — live matchday, keyless ESPN feed, match
     el('v-table').innerHTML=h;
   }
   function tableHtml(rows){
-    var h='<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="lg"><thead><tr><th>#</th><th style="text-align:left">Club</th><th>Pl</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th><th>Form</th></tr></thead><tbody>';
+    var h='<div class="tscroll"><table class="lg"><thead><tr><th class="pos">#</th><th class="club">Club</th><th>Pl</th><th class="opt">W</th><th class="opt">D</th><th class="opt">L</th><th class="opt">GF</th><th class="opt">GA</th><th>GD</th><th>Pts</th><th>Form</th></tr></thead><tbody>';
     for(var i=0;i<rows.length;i++){var r=rows[i];var cls=r.code===FT?'me':(r.rank<=5?'eu':(r.rank>=18?'rel':''));
-      h+='<tr class="'+cls+'" data-team="'+r.code+'"><td>'+r.rank+'</td><td class="tm"><img src="'+badge(r.code)+'" onerror="'+bErr()+'" alt=""/>'+esc(tShort(r.code))+'</td>'+
-         '<td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+r.gf+'</td><td>'+r.ga+'</td>'+
+      h+='<tr class="'+cls+'" data-team="'+r.code+'"><td class="pos">'+r.rank+'</td><td class="tm"><img src="'+badge(r.code)+'" onerror="'+bErr()+'" alt=""/>'+esc(tShort(r.code))+'</td>'+
+         '<td>'+r.p+'</td><td class="opt">'+r.w+'</td><td class="opt">'+r.d+'</td><td class="opt">'+r.l+'</td><td class="opt">'+r.gf+'</td><td class="opt">'+r.ga+'</td>'+
          '<td>'+(r.gd>0?'+':'')+r.gd+'</td><td class="pt">'+r.pts+'</td><td>'+miniForm(r.form||'')+'</td></tr>';
     }
     return h+'</tbody></table></div>';
   }
   function lastTableHtml(){
-    var rows=D.lastTable||[],h='<table class="lg"><thead><tr><th>#</th><th style="text-align:left">Club</th><th>Pl</th><th>GD</th><th>Pts</th></tr></thead><tbody>';
+    var rows=D.lastTable||[],h='<div class="tscroll"><table class="lg"><thead><tr><th class="pos">#</th><th class="club">Club</th><th>Pl</th><th>GD</th><th>Pts</th></tr></thead><tbody>';
     for(var i=0;i<rows.length;i++){var r=rows[i];
-      h+='<tr class="'+(r[0]<=5?'eu':(r[0]>=18?'rel':''))+'" data-team="'+r[5]+'"><td>'+r[0]+'</td><td class="tm"><img src="'+badge(r[5])+'" onerror="'+bErr()+'" alt=""/>'+esc(r[1])+'</td><td>'+r[2]+'</td><td>'+(r[4]>0?'+':'')+r[4]+'</td><td class="pt">'+r[3]+'</td></tr>';
+      h+='<tr class="'+(r[0]<=5?'eu':(r[0]>=18?'rel':''))+'" data-team="'+r[5]+'"><td class="pos">'+r[0]+'</td><td class="tm"><img src="'+badge(r[5])+'" onerror="'+bErr()+'" alt=""/>'+esc(r[1])+'</td><td>'+r[2]+'</td><td>'+(r[4]>0?'+':'')+r[4]+'</td><td class="pt">'+r[3]+'</td></tr>';
     }
-    return h+'</tbody></table>';
+    return h+'</tbody></table></div>';
   }
   function scrRow(rk,pcode,tcode,name,big,sub){
     return '<div class="scr"><span class="rk">'+rk+'</span><img class="pp" src="'+photo(pcode)+'" referrerpolicy="no-referrer" loading="lazy" onerror="'+imgErr()+'" alt=""/>'+
@@ -1567,14 +1643,14 @@ var BUILD_TAG='Build 26 Aug 2026 v13 — live matchday, keyless ESPN feed, match
   function uclTablePane(){
     var rows=UCL.standings;
     if(!rows.length)return '<div class="mmempty">The league-phase table appears once the first matches kick off.</div>';
-    var h='<div class="uclwrap"><table class="ucl"><thead><tr><th>#</th><th style="text-align:left">Club</th>'+
-          '<th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead><tbody>';
+    var h='<div class="uclwrap"><table class="ucl"><thead><tr><th class="pos">#</th><th class="club">Club</th>'+
+          '<th>P</th><th class="opt">W</th><th class="opt">D</th><th class="opt">L</th><th>GD</th><th>Pts</th></tr></thead><tbody>';
     for(var i=0;i<rows.length;i++){
       var r=rows[i],cls=r.band+((r.code&&r.code===FT)?' mine':'');
       h+='<tr class="'+cls+'"'+(r.code?(' data-team="'+r.code+'"'):'')+'>'+
-         '<td>'+r.rank+'</td>'+
+         '<td class="pos">'+r.rank+'</td>'+
          '<td class="tm"><img src="'+esc(r.code?badge(r.code):r.logo)+'" onerror="'+bErr()+'" alt=""/>'+esc(r.short||r.name)+'</td>'+
-         '<td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td>'+
+         '<td>'+r.p+'</td><td class="opt">'+r.w+'</td><td class="opt">'+r.d+'</td><td class="opt">'+r.l+'</td>'+
          '<td>'+(r.gd>0?'+':'')+r.gd+'</td><td class="pt">'+r.pts+'</td></tr>';
     }
     h+='</tbody></table></div>';
@@ -2430,11 +2506,25 @@ var BUILD_TAG='Build 26 Aug 2026 v13 — live matchday, keyless ESPN feed, match
   function show(v){
     if(!VIEWS[v])v='live';
     var btns=el('tabs').getElementsByTagName('button');
-    for(var i=0;i<btns.length;i++)btns[i].className=btns[i].getAttribute('data-v')===v?'on':'';
+    var onBtn=null;
+    for(var i=0;i<btns.length;i++){
+      var on=btns[i].getAttribute('data-v')===v;
+      btns[i].className=on?'on':'';
+      if(on)onBtn=btns[i];
+    }
     var views=document.getElementsByClassName('view');
     for(var j=0;j<views.length;j++)views[j].className='view'+(views[j].id==='v-'+v?' on':'');
     if(!RENDERED[v]){renderView(v);RENDERED[v]=true;}
     window.scrollTo(0,0);try{location.hash=v;}catch(e){}
+    if(onBtn){
+      var nav=el('tabs');
+      if(nav.scrollWidth>nav.clientWidth+2){
+        var left=onBtn.offsetLeft, right=left+onBtn.offsetWidth;
+        var viewL=nav.scrollLeft, viewR=viewL+nav.clientWidth;
+        if(left<viewL+4)nav.scrollLeft=Math.max(0,left-8);
+        else if(right>viewR-4)nav.scrollLeft=right-nav.clientWidth+8;
+      }
+    }
   }
   el('tabs').addEventListener('click',function(e){var b=e.target;while(b&&b.tagName!=='BUTTON')b=b.parentNode;if(b&&b.getAttribute('data-v'))show(b.getAttribute('data-v'));});
 
