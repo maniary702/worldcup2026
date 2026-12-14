@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UAE fuel, my ZEEKR and EV vs petrol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito&display=swap">
+<style>
+:root{
+  --bg:#F2F5F6;--card:#FFFFFF;--ink:#231833;--muted:#5F586F;--line:#E2E5EA;
+  --teal:#00AAAD;--strong:#00787A;--on-strong:#FFFFFF;--purple:#6C3F99;--orange:#FAA634;--orange-ink:#A85F00;--sky:#44C8F5;
+  --board:#2A1B44;--board-ink:#F5F2FA;--board-muted:#BCB2D0;--vat:#CBD0D8;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#110C19;--card:#1A1426;--ink:#EEEAF4;--muted:#A69EB6;--line:#2C2440;
+    --teal:#25C4C7;--strong:#25C4C7;--on-strong:#110C19;--purple:#A983DA;--orange:#FAA634;--orange-ink:#FAA634;--sky:#44C8F5;
+    --board:#24183A;--board-ink:#F5F2FA;--board-muted:#B3A8C8;--vat:#4A4459;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#110C19;--card:#1A1426;--ink:#EEEAF4;--muted:#A69EB6;--line:#2C2440;
+  --teal:#25C4C7;--strong:#25C4C7;--on-strong:#110C19;--purple:#A983DA;--orange:#FAA634;--orange-ink:#FAA634;--sky:#44C8F5;
+  --board:#24183A;--board-ink:#F5F2FA;--board-muted:#B3A8C8;--vat:#4A4459;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,Carlito,"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+h1,h2,h3,th,strong,b{font-weight:400}
+.wrap{max-width:540px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) 36px max(16px,env(safe-area-inset-left,0px))}
+header h1{font-size:26px;line-height:1.15;margin:2px 0 4px;letter-spacing:-.2px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.board{background:var(--board);color:var(--board-ink);border-radius:18px;padding:14px 18px 4px;margin:16px 0 12px}
+.board-head{display:flex;justify-content:space-between;color:var(--board-muted);font-size:13px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.14)}
+.brow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.brow:last-child{border-bottom:0}
+.gname{font-size:17px}
+.gsub{font-size:12.5px;color:var(--board-muted);margin-top:2px;line-height:1.3}
+.gsub.hot,.gprice.hot{color:var(--orange)}
+.gprice{font-size:42px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.lede{font-size:16px;margin:4px 2px 14px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;position:sticky;top:env(safe-area-inset-top,0px);z-index:2}
+.seg button,.mini button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--muted);padding:9px 2px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed="true"],.mini button[aria-pressed="true"]{background:var(--strong);color:var(--on-strong)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border-radius:10px;padding:3px;margin:4px 0 8px}
+.mini button{font-size:13.5px;padding:7px 4px}
+button:focus-visible,svg:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 10px 9px}
+.tile .k{font-size:12.5px;color:var(--muted);line-height:1.25}
+.tile .v{font-size:23px;margin-top:4px;font-variant-numeric:tabular-nums}
+.tile .s{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.25}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin:12px 0}
+.card h2{font-size:18.5px;margin:0 0 4px;line-height:1.25}
+.cap{font-size:13.5px;color:var(--muted);margin:0 0 8px}
+svg.chart{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointer}
+.grid{stroke:var(--line);stroke-width:1}
+.axis{fill:var(--muted);font-size:11px;font-family:inherit}
+.axis-b{fill:var(--purple)}
+.brent{fill:none;stroke:var(--purple);stroke-width:2;stroke-dasharray:5 4}
+.retail{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+.retail.d{stroke:var(--orange)}
+.dot{fill:var(--card);stroke:var(--teal);stroke-width:2}
+.dot.d{stroke:var(--orange)}
+.marker{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3}
+.note{fill:var(--muted);font-size:11px;font-family:inherit}
+.guide{stroke:var(--ink);stroke-width:1;opacity:.3}
+.endlab,.slab{fill:var(--ink);font-size:12.5px;font-family:inherit}
+.fitline{stroke:var(--purple);stroke-width:2;stroke-dasharray:5 4}
+.sdot{fill:var(--teal);stroke:var(--card);stroke-width:1.5}
+.sdot.d{fill:var(--orange)}
+.sdot.on{stroke:var(--ink);stroke-width:2.2}
+.s-crude{fill:var(--purple)}.s-other{fill:var(--teal)}.s-vat{fill:var(--vat)}
+.dim{opacity:.5}
+.readout{font-size:13.5px;background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:6px;min-height:2.7em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.sq{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.dsw{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:0;margin-right:6px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-size:12.5px;color:var(--muted);text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+td small{display:block;color:var(--muted);font-size:12px}
+tr:last-child td{border-bottom:0}
+.hot{color:var(--orange-ink)}
+.tnote{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+ol.tl{list-style:none;margin:6px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.tl .dt{color:var(--purple);font-size:14px;font-variant-numeric:tabular-nums}
+.tl p,.pt p{margin:0;font-size:14.5px}
+.pt{padding:9px 0;border-top:1px solid var(--line)}
+.pt:first-of-type{border-top:0}
+.pt h3{font-size:15.5px;margin:0 0 2px;color:var(--strong)}
+.src{font-size:12px;color:var(--muted);margin:18px 2px 0}
+
+.views{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 16px}
+.views button,.mini3 button{font:inherit;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.views button{font-size:15px;padding:10px 4px;border-radius:9px}
+.views button[aria-pressed="true"],.mini3 button[aria-pressed="true"]{background:var(--strong);color:var(--on-strong)}
+.mini3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg);border-radius:10px;padding:3px;margin:4px 0 10px}
+.mini3 button{font-size:13.5px;padding:7px 4px;border-radius:8px}
+.gdue{font-size:15px;color:var(--board-muted);border:1px dashed rgba(255,255,255,.3);border-radius:8px;padding:6px 10px;white-space:nowrap}
+.band{fill:var(--purple);fill-opacity:.14}
+.fitline{fill:none}
+.pdot{fill:var(--teal);stroke:var(--card);stroke-width:1.5}
+.pdot.past{fill:var(--purple)}
+.pdot.on{stroke:var(--ink);stroke-width:2.2}
+.blab{fill:var(--purple);font-size:11px;font-family:inherit}
+.barwrap{border-radius:8px;overflow:hidden;margin:6px 0 4px}
+svg.bar{display:block;width:100%;height:auto}
+.splitrow{display:grid;grid-template-columns:14px 1fr auto auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.splitrow:first-child{border-top:0}
+.splitrow .n{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted)}
+.costtbl td:first-child{white-space:normal}
+.costtbl td.ev{color:var(--strong)}
+[hidden]{display:none!important}
+.tile .v{white-space:nowrap}
+.mline{stroke:var(--strong);stroke-width:1.2;stroke-dasharray:6 4;opacity:.85}
+.mlab{fill:var(--strong);font-size:11px;font-family:inherit}
+.mtbl td:first-child{white-space:normal;color:var(--muted)}
+.mtbl td.due{color:var(--muted)}
+.kv{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.kv:first-child{border-top:0}
+.kv .k{color:var(--muted)}
+.kv .v{text-align:right;font-variant-numeric:tabular-nums}
+.pdot.hot{fill:var(--orange)}
+.kvwrap{margin-top:2px}
+.tile .k{min-height:2.5em}
+.mini3.mini4{grid-template-columns:repeat(3,1fr)}
+.mini3.mini4 button{font-size:13px;padding:7px 2px}
+.views{grid-template-columns:repeat(3,1fr)}
+.views button{font-size:14.5px}
+.brow.total{border-top:1px solid rgba(255,255,255,.35)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="views" role="group" aria-label="Dashboard view" id="views">
+    <button type="button" data-view="ev" aria-pressed="false">My ZEEKR</button>
+    <button type="button" data-view="vs" aria-pressed="true">EV vs petrol</button>
+    <button type="button" data-view="fuel" aria-pressed="false">Pump prices</button>
+  </div>
+
+  <section id="view-ev" class="view" aria-label="My ZEEKR">
+    <header>
+      <h1>My ZEEKR 001</h1>
+      <p>Usage, battery check and running cost. November closed on Trip 1's reading of Tuesday 1 December, taken before any December driving: 1,097 km and 237.2 kWh since its reset on 2 November at 08:48. Trip times are the car's clock, about an hour ahead of Dubai time.</p>
+    </header>
+
+    <section class="board" aria-label="December loads">
+      <div class="board-head"><span>December, change since November close</span><span>kWh per 100 km</span></div>
+      <div class="brow"><div><div class="gname">Baseline, Mon 30 Nov close</div><div class="gsub">Read Tue 1 Dec, before any driving<br>Trip 1 at 1,097 km, 22 h 10 min, 237.2 kWh</div></div><div class="gdue">Start</div></div>
+      <div class="brow total"><div><div class="gname">December so far</div><div class="gsub">0 km, 0 kWh. Each new load counts from the baseline above, or from zero if you reset Trip 1.</div></div><div class="gdue">0 km</div></div>
+    </section>
+
+    <section class="board" aria-label="November loads">
+      <div class="board-head"><span>November closed, Trip 1 since its reset</span><span>kWh per 100 km</span></div>
+      <div class="brow"><div><div class="gname">October close, Sat 31 Oct</div><div class="gsub">Trip 1 at 2,070.9 km, 40 h 55 min, 465.3 kWh<br>Battery 89%, 445 km showing</div></div><div class="gdue">Start</div></div>
+      <div class="brow"><div><div class="gname">Sun 1 Nov</div><div class="gsub">+0 km, back from India in the evening</div></div><div class="gdue">No driving</div></div>
+      <div class="brow"><div><div class="gname">Sun 1 to Mon 2 Nov, overnight</div><div class="gsub">Charged at home, 89% to 100%<br>About 10 kWh into the battery if the 89% was right, 16 to 21 kWh if it read high</div></div><div class="gdue">Charge</div></div>
+      <div class="brow"><div><div class="gname">Mon 2 Nov, 08:48</div><div class="gsub">Trip 1 reset, so November counts from zero</div></div><div class="gdue">Reset</div></div>
+      <div class="brow total"><div><div class="gname">November total, Trip 1 from Mon 2 Nov 08:48</div><div class="gsub">1,097 km in 22 h 10 min, 237.2 kWh<br>216.5 kWh on the move, 20.7 kWh standing<br>Read Tue 1 Dec, before December's first drive</div></div><div class="gprice">21.6</div></div>
+    </section>
+
+    <section class="board" aria-label="October Trip 1 loads">
+      <div class="board-head"><span>October closed, Trip 1 per load</span><span>kWh per 100 km</span></div>
+      <div class="brow"><div><div class="gname">Thu 1 Oct, first photo</div><div class="gsub">30 km in 20 min, 6.6 kWh</div></div><div class="gprice">22.0</div></div>
+      <div class="brow"><div><div class="gname">Fri 2 Oct, office</div><div class="gsub">+308 km in 4 h 13 min, +70.9 kWh<br>The 1 Oct night photo cut off the distance</div></div><div class="gprice">23.0</div></div>
+      <div class="brow"><div><div class="gname">Tue 6 Oct, 08:13</div><div class="gsub">+206 km in 4 h 12 min, +44.6 kWh</div></div><div class="gprice">21.7</div></div>
+      <div class="brow"><div><div class="gname">Wed 7 Oct, home</div><div class="gsub">+148 km in 3 h 10 min, +32.7 kWh</div></div><div class="gprice">22.1</div></div>
+      <div class="brow"><div><div class="gname">Thu 8 Oct, 08:18</div><div class="gsub">+0 km, +0.3 kWh used standing<br>Charged at home overnight, 44% to 100%</div></div><div class="gdue">No driving</div></div>
+      <div class="brow"><div><div class="gname">Thu 8 Oct, home</div><div class="gsub">+88 km in 2 h 2 min, +19.6 kWh<br>Battery 100% to 80%</div></div><div class="gprice">22.3</div></div>
+      <div class="brow"><div><div class="gname">Fri 9 Oct, office</div><div class="gsub">+35 km in 26 min, +8.3 kWh<br>Battery 80% to 71%</div></div><div class="gprice">23.7</div></div>
+      <div class="brow"><div><div class="gname">Fri 9 Oct, prayers</div><div class="gsub">+25 km in 32 min, +6.1 kWh<br>Battery 71% to 64%</div></div><div class="gprice">24.4</div></div>
+      <div class="brow"><div><div class="gname">Fri 9 Oct, home via La Suites Dubai</div><div class="gsub">+46 km in 1 h 11 min, +11.3 kWh<br>Battery 64% to 52%</div></div><div class="gprice">24.6</div></div>
+      <div class="brow"><div><div class="gname">Sat 10 Oct, before gymnastics</div><div class="gsub">+1 km in 3 min, no kWh total in shot<br>Battery 52% to 51%</div></div><div class="gdue">Too short</div></div>
+      <div class="brow"><div><div class="gname">Sat 10 Oct, gymnastics and back</div><div class="gsub">+70 km in 56 min<br>+15.2 kWh over the 71 km since last night<br>Battery 51% to 35%</div></div><div class="gprice">21.4</div></div>
+      <div class="brow"><div><div class="gname">Sat 24 Oct, 10:45</div><div class="gsub">+947 km in about 20 h 56 min, +213.7 kWh<br>Two weeks with no photos; one DC receipt, 16 Oct<br>Battery 35% to 44%</div></div><div class="gprice">22.6</div></div>
+      <div class="brow"><div><div class="gname">Mon 26 Oct, morning</div><div class="gsub">+91 km in 1 h 20 min, about +16.6 kWh on the move<br>Cluster only: energy from its 20.8 average, standing use not shown<br>Battery 44% to about 25%, home charge overnight to 100%, 99% after 1.3 km</div></div><div class="gprice">18.2</div></div>
+      <div class="brow"><div><div class="gname">Sat 31 Oct, close</div><div class="gsub">+75.3 km in 1 h 34 min, about +16.6 kWh on the move<br>Plus 2.8 kWh standing since 24 Oct, 25.8 with it<br>True-up since 24 Oct: 36.0 kWh over 166.5 km, 21.6<br>Battery 99% to 89% with no charging, 6 to 11 points above what the energy used implies</div></div><div class="gprice">22.0</div></div>
+      <div class="brow total"><div><div class="gname">October total, Trip 1 since Thu 1 Oct 07:55</div><div class="gsub">2,070.9 km in 40 h 55 min, 465.3 kWh<br>431.7 kWh on the move, 33.6 kWh standing</div></div><div class="gprice">22.5</div></div>
+    </section>
+
+    <p class="lede">November closed at 1,097 km on 237.2 kWh, 21.6 kWh per 100 km, for about AED 105 at home rates, against AED 662 in a Cayenne Turbo-class car and AED 753 in your LX 570 at November prices. That is 0.9 below October's 22.5. AC alone cut about 1.0 as the weather cooled, its share falling from 10.1% to 6.0%. Driving itself used 18.0 kWh per 100 km in both months, while the 12-volt systems added 0.3 and standing use rose to 20.7 kWh, 8.7% of the total. The month covered about half of October's 2,071 km. No DC receipts came through for November, so the cost assumes all home charging. December counts from this reading.</p>
+
+    <div class="tiles">
+      <div class="tile"><div class="k">November, kWh per 100 km</div><div class="v">21.6</div><div class="s">1,097 km on 237.2 kWh</div></div>
+      <div class="tile"><div class="k">November, AED</div><div class="v">105</div><div class="s">petrol 662 to 753</div></div>
+      <div class="tile"><div class="k">AC share, November</div><div class="v">6.0%</div><div class="s">10.1% in October</div></div>
+    </div>
+
+    <section class="card">
+      <h2>Last trips, Trip 2</h2>
+      <p class="cap">Trip 2 restarts after a long park, not at every stop, so each reading is its running total since the start time shown. On 9 October it did not reset at all: it ran on through about three hours parked at the office and covered the whole day. On 10 October it started at 10:31 and covers the whole round trip to gymnastics, including the 0.8 km before the photos taken before the drive. Trip times here and on the board above are the car's clock, which runs about an hour ahead of Dubai time.</p>
+      <div class="kvwrap">
+        <div class="kv"><span class="k">Tue 1 Dec, 08:23, before driving</span><span class="v">Restarted, 0 km, before December's first drive</span></div>
+        <div class="kv"><span class="k">Sun 1 Nov, evening, parked</span><span class="v">Restarted, 0 km; the car's clock read Sat 31 Oct 19:22</span></div>
+        <div class="kv"><span class="k">Mon 26 Oct, morning, just out of home</span><span class="v">1.3 km in 2 min, about 0.6 kWh, 44.4 per 100 km; too short to read</span></div>
+        <div class="kv"><span class="k">Sat 10 Oct, from 10:31, to gymnastics and back</span><span class="v">70.8 km in 58 min, 15.0 kWh, 21.2 per 100 km</span></div>
+        <div class="kv"><span class="k">Fri 9 Oct, from 09:55, the whole day, at home via La Suites Dubai</span><span class="v">106.4 km in 2 h 8 min, 25.6 kWh, 24.1 per 100 km</span></div>
+        <div class="kv"><span class="k">Fri 9 Oct, from 09:55, at prayers</span><span class="v">60.0 km in 58 min, 14.3 kWh, 23.8 per 100 km</span></div>
+        <div class="kv"><span class="k">Fri 9 Oct, from 09:55, at the office</span><span class="v">34.9 km in 26 min, 8.2 kWh, 23.5 per 100 km</span></div>
+        <div class="kv"><span class="k">Thu 8 Oct, from 16:15, home via school</span><span class="v">43.8 km in 1 h 1 min, 10.6 kWh, 24.2 per 100 km</span></div>
+        <div class="kv"><span class="k">Wed 7 Oct, from 18:10, home</span><span class="v">35 km in 47 min, 8.2 kWh, 23.4 per 100 km</span></div>
+        <div class="kv"><span class="k">Tue 6 Oct, from 08:13, at the office</span><span class="v">44 km in 57 min, 8.1 kWh, 18.4 per 100 km</span></div>
+        <div class="kv"><span class="k">Tue 6 Oct, from 08:13, at school</span><span class="v">17 km in 26 min, 3.6 kWh, 21.2 per 100 km</span></div>
+        <div class="kv"><span class="k">Thu 1 Oct, from 15:29, home</span><span class="v">147 km in 2 h 3 min, 34.5 kWh, 23.5 per 100 km</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Battery check</h2>
+      <div class="pt"><h3>Usable capacity</h3><p>The published usable capacity for your car is 94 kWh. From the full charge on Thursday 8 October to Saturday 10 October back from gymnastics, Trip 1 rose 60.5 kWh while the battery fell from 100% to 35%, with no charge in between, which gives about 93 kWh, or 92 to 94 once the rounding of 35% is allowed. The first 20 points alone gave about 98 kWh, the first 29 about 96 and the first 48 about 94, so the figure has eased as the window lengthened. The top of the battery often reads generously after a full charge. From Tuesday 6 October 08:13 to Wednesday 7 October evening, Trip 1 rose 32.7 kWh for the fall from 80% to 44%, about 91 kWh. Joining that window to the first 20 points from full covers 100% down to 44%: 52.3 kWh for 56 points, about 93 kWh, with display rounding allowing 92 to 95. The 1 October balance gave 91 to 95 and November's readings 94, so at 51,153 km the pack is at or very close to full health.</p></div>
+      <div class="pt"><h3>Range display</h3><p>At the October close, on 89%, it showed 445 km. On 94 kWh usable that assumes 18.8 kWh per 100 km. At October's 22.5 the same charge gives about 370 km, and at September's 21.7 about 385 km, so the display reads about 15 to 20% high. If the true level was 78 to 83%, the 445 km sits close to the 17.7 the estimator used on 26 October. On Monday 26 October, 1.3 km after an overnight charge to 100%, it showed 526 km at 99%, against 462 km at 100% on 8 October. On about 93 kWh that assumes 17.7 kWh per 100 km, against 20.2 to 20.4 in early October, so the estimator has picked up the weekend's efficient driving. At Trip 1's 22.3 the same charge gives about 417 km, and at September's 21.7 about 429 km, so the display currently reads 20 to 25% high for a normal week. Back home from gymnastics on Saturday 10 October it showed 161 km at 35%. Before that drive it showed 237 km at 51%, the same figure as at 52% at home the evening before. It showed 296 km at 64% at prayers on 9 October, 330 km at 71% at the office that morning, 370 km at 80% on the evening of 8 October and 462 km at 100% that morning. On 94 kWh usable those four assume 20.2 to 20.3 kWh per 100 km, and the 161 km assumes about 20.4, or 20.1 to 20.7 once the rounding of 35% is allowed. The two 237 km readings fit best near 51.5%, where they assume about 20.4, so the step from 52% to 51% was mostly rounding. Earlier readings on 1 and 2 October assumed 20 to 21. From the evening photo on 8 October to the office photo on 9 October the display fell 40 km over 35 driven, about 12% optimistic at highway pace. From the office photo to prayers it fell 34 km over 25 driven, about 26% optimistic on a short midday trip. From prayers to home it fell 59 km over 46 driven, about 22% optimistic. On the round trip to gymnastics it fell 76 km over 70 driven, about 8% optimistic. Since the full charge it has fallen 301 km over 265 km driven, about 12% optimistic. Trip 1's 22.5 with standing use counted gives about 415 km from full, 10% below the display. Plan at about 10% under the figure shown for highway runs, about 12% under for a normal mixed week, and 20 to 25% under for short trips and stop-start town driving.</p></div>
+      <div class="pt"><h3>Range at your pace</h3><p>From full, about 395 km at the 23.7 of the 9 October highway run to the office, about 410 km at the 23.0 of the update that took in the 1 October highway driving, and about 420 to 435 km at the 21.7 to 22.3 of the town updates. The 25 km midday run to prayers on 9 October ran at 24.4, about 385 km from full, and the 46 km since then ran at 24.6, about 380 km from full. The round trip to gymnastics on 10 October ran at 21.4, about 440 km from full, the best of any update so far. Each 100 km at 23 uses about 25% of the battery. At November's 21.6, the whole month's average, a full charge gives about 435 km.</p></div>
+      <div class="pt"><h3>Charging</h3><p>The ADNOC top-up on Thursday 1 October added 22.55 kWh. From 80% on Tuesday 6 October you drove down to 44% by Wednesday evening, then charged at home overnight to 100%. On 94 kWh usable that is about 53 kWh into the battery, about 58 kWh from the wall and about AED 23 at home rates. This is an estimate from the battery percentage. It is already inside the cost since 1 October, which prices the energy used. The car has not charged since: it was on 80% at home on Thursday evening, then on Friday 9 October on 71% at the office, 64% at prayers and 52% at home, and on Saturday 10 October on 51% before the drive to gymnastics and 35% back home. Refilling from 35% takes about 61 kWh into the battery, about 68 kWh from the wall, about AED 27 at home rates. Between 10 and 24 October the car used 213.7 kWh and went from 35% to 44%, so about 222 kWh went into the battery, roughly 2.4 full charges. Of that, 9.175 kWh came from the ADNOC DC charger at Dubai Investment Park on Friday 16 October, about 8.7 kWh into the battery. No other charging came through, so the rest assumes home rates; any further DC sessions would add about AED 0.80 a kWh. From 44% on Saturday 24 October the car used about 15.5 to 19 kWh by Sunday evening, leaving about 25%, and you charged at home overnight to 100%. That is about 68 to 72 kWh into the battery, about 76 to 80 kWh from the wall, about AED 30 to 32 at home rates. The first 1.3 km on Monday morning took 0.6 kWh, enough to tip the display to 99%. This is already inside the cost since 1 October. From 99% on Monday 26 October the car used 15.6 to 17.6 kWh on the move, plus up to 2.8 kWh standing, and you confirmed no charging before the close. That should have left about 78 to 83%, yet it showed 89%. The level before the 25 to 26 October charge still checks out at about 23 to 28%, so the gap sits in the 89% reading. The likeliest cause is the battery re-estimating its level after five days parked; displayed percentages can step by several points when it does. You charged at home overnight 1 to 2 November to 100%. If the 89% was right, that put about 10 kWh into the battery, about 11.5 kWh from the wall and about AED 4.50. If it read high, it put 16 to 21 kWh in, 18 to 23 kWh from the wall and AED 7 to 9. Either way this charge refills October's energy, already inside October's cost. November used 237.2 kWh, about 2.5 full charges on 94 kWh usable. No DC receipts came through, so the month assumes all home charging: about 264 kWh from the wall and AED 105. Each kWh taken from a DC charger instead would add about AED 0.84.</p></div>
+      <div class="pt"><h3>Charging volume</h3><p>September used about 650 kWh, close to 7 full charges, October 465.3 kWh, about 5, and November 237.2 kWh, about 2.5. Over the three months that is about 58 full charges a year. EV packs are typically built for well over 1,000 full cycles, so this is light work. At this level, heat and DC fast charging matter more for battery ageing than distance.</p></div>
+      <div class="pt"><h3>Next photos</h3><p>Send whatever you can. Each load uses Trip 1's change since the last full reading, and Trip 2 for the last trip. The cluster photo helps too, because it gives distance to one decimal where the centre screen rounds down to whole km. The centre screen's Trip 1 card is the one with the kWh total. A cluster-only load gives distance, time and the on-the-move average, which estimates energy to within about 1 kWh but misses standing use, as on 26 October; the 31 October close trued that load up. December loads count from the November close: Trip 1 at 1,097 km, 22 h 10 min and 237.2 kWh. If you reset Trip 1 in the car, the next photo counts from zero instead. The home charger's kWh for the 1 to 2 November session would settle whether the 89% at the October close read high: about 11.5 kWh means it was right, 18 to 23 kWh means it read high.</p></div>
+    </section>
+
+    <section class="card">
+      <h2>DC top-up, Friday 16 October</h2>
+      <p class="cap">12:47 to 12:58 on Friday 16 October, at the ADNOC charger in Dubai Investment Park. Times are from the receipt, so Dubai time.</p>
+      <div class="kvwrap">
+        <div class="kv"><span class="k">Energy from the charger</span><span class="v">9.175 kWh in 11 min 16 s</span></div>
+        <div class="kv"><span class="k">Average charging power</span><span class="v">about 49 kW</span></div>
+        <div class="kv"><span class="k">Paid</span><span class="v">AED 11.56, at 1.20 a kWh plus VAT</span></div>
+        <div class="kv"><span class="k">Into the battery, after 5% losses</span><span class="v">about 8.7 kWh, 9% of the pack</span></div>
+        <div class="kv"><span class="k">Driving added</span><span class="v">about 40 km at September's average, 39 km at Trip 1's 22.5</span></div>
+        <div class="kv"><span class="k">Same energy charged at home</span><span class="v">AED 3.90</span></div>
+        <div class="kv"><span class="k">Petrol for the same distance</span><span class="v">AED 25 to 29</span></div>
+      </div>
+      <p class="tnote">Fast charging cost about AED 7.70 more than home for the same energy, and still AED 13 to 18 less than petrol for the distance. The 49 kW average is well below what the car can take on DC, so this was likely a 50 kW unit or a shared one. Both ADNOC sessions billed the same rate. Two sessions, 31.7 kWh and AED 39.97 in October.</p>
+    </section>
+
+    <section class="card">
+      <h2>DC top-up, Thursday 1 October</h2>
+      <p class="cap">15:27 on Thursday 1 October, at the ADNOC charger at the food stop on the drive from Abu Dhabi to Jebel Ali.</p>
+      <div class="kvwrap">
+        <div class="kv"><span class="k">Energy from the charger</span><span class="v">22.55 kWh</span></div>
+        <div class="kv"><span class="k">Price</span><span class="v">AED 1.20 a kWh, 1.26 with VAT</span></div>
+        <div class="kv"><span class="k">Into the battery, after 5% losses</span><span class="v">about 21.4 kWh, 23% of the pack</span></div>
+        <div class="kv"><span class="k">Driving added</span><span class="v">about 100 km at September's average, 95 km at Trip 1's 22.5</span></div>
+        <div class="kv"><span class="k">Same energy charged at home</span><span class="v">AED 9.50</span></div>
+        <div class="kv"><span class="k">Petrol for the same distance</span><span class="v">AED 63 to 72</span></div>
+      </div>
+      <p class="tnote">Fast charging cost about AED 19 more than home for the same energy, and still AED 35 to 44 less than petrol for the distance. The price matches the AED 1.20 plus VAT DC rate in the cost section.</p>
+    </section>
+
+    <section class="card">
+      <h2>Consumption rises with speed</h2>
+      <p class="cap">Your Trip 1 updates against average speed. The orange dots are October's updates and the November total, most of them 1 to 8 above the curve from November 2025, because AC, waiting time and stop-start traffic add energy that speed alone doesn't explain. November 2026 sits about 4 above it at 49 km/h, about half of that from standing use. They are left out of the fit. Tap a dot.</p>
+      <svg class="chart" id="ec1" viewBox="0 0 360 240" role="img" aria-label="Consumption against average speed for each logged leg, with a highway forecast band" tabindex="0"></svg>
+      <div class="readout" id="er1" aria-live="polite"></div>
+      <div class="legend"><span><span class="dsw" style="background:var(--teal)"></span>First photo, Thu 1 Oct 07:55</span><span><span class="dsw" style="background:var(--orange)"></span>Trip 1 updates</span><span><span class="dsw" style="background:var(--purple)"></span>November 2025</span><span><span class="sq" style="background:var(--purple);opacity:.3"></span>Highway forecast</span><span><span class="sw" style="background:var(--strong)"></span>September average</span></div>
+    </section>
+
+    <section class="card">
+      <h2>Where the energy went</h2>
+      <p class="cap" id="splitCap"></p>
+      <div class="mini3 mini4" role="group" aria-label="Leg" id="splitSeg"></div>
+      <div class="barwrap"><svg class="bar" id="ec2" viewBox="0 0 360 22" role="img" aria-label="Energy split by system for the selected leg"></svg></div>
+      <div id="splitRows"></div>
+      <p class="tnote">AC is the swing factor. It took 3.0% on the cool 07:55 leg on 1 October, 9.7% that afternoon, 11.4% on the 6 October school run as the cabin cooled, 9.8% by the time you reached the office, 11.1% on the 7 October drive home and 13.4% on the 8 October drive home via school, the highest so far. On 9 October Trip 2's AC share was 7.5% at the office after the morning highway run, 11.3% by the time you parked at prayers at midday and 12.6% over the whole day by the time you got home. On the 10 October round trip to gymnastics it was 8.7%. Battery cooling shows on the two mid-afternoon trips, 1.4% on 1 October and 1.9% on 8 October, and at 0.7% of Trip 2 by midday and 1.1% by the evening on 9 October, with none on the 10 October round trip. Across Trip 1 AC averages 9.3%, about 2.1 kWh per 100 km, roughly AED 28 a month at home rates on a September-sized month. The monthly figure would be about AED 23 if every drive matched the 9 October morning run and about AED 43 if every drive matched the 8 October drive home. Across the whole of October AC took 10.1%. Standing with the car on used 33.6 kWh in October, 7% of the total, about AED 15. The cluster's 20.8 kWh per 100 km counts only the 431.7 kWh used on the move; October's 22.5 adds the standing use. In November AC fell to 6.0%, about 1.3 kWh per 100 km against 2.3 in October, about AED 6 for the month at home rates. The 12-volt systems rose to 10.3% and standing use to 20.7 kWh, 8.7% of the total, about AED 9, while battery heating and cooling all but stopped at 0.1%.</p>
+    </section>
+
+    <section class="card">
+      <h2>Month by month</h2>
+      <p class="cap">October and November are measured from Trip 1. September is from memory. The car doesn't show last year, so there is no year-on-year view.</p>
+      <div class="tblwrap">
+        <table class="mtbl">
+          <thead><tr><th></th><th>Sep 2026</th><th>Oct 2026</th><th>Nov 2026</th></tr></thead>
+          <tbody id="monthBody"></tbody>
+        </table>
+      </div>
+      <p class="tnote">November ran 0.9 kWh per 100 km below October and in line with September, as AC fell to 6.0% from 10.1%. Its 1,097 km was about half of October's distance. Each month uses its own pump prices: September AED 3.80 for Super 98 and 3.69 for Special 95, October 4.40 and 4.28, November 4.16 and 4.04. October's as-paid cost took 31.7 kWh from two ADNOC DC sessions for AED 39.97 and the rest at the home rate. November had no DC receipts, so as paid equals the home rate. September assumes all home charging at the 32-fil slab, about AED 335 at the 38-fil top slab. Your odometer read 50,533 km on 2 October, 9,990 more than at your May service quote, about 2,200 km a month.</p>
+    </section>
+
+    <p class="src">Your ZEEKR screens from 1, 2, 6, 7, 8, 9, 10, 24 and 26 October, 1 November and 1 December 2026 and November 2025, and your ADNOC DC charging receipts from 15:27 on 1 October and 12:47 on 16 October at Dubai Investment Park, both Dubai time from the receipt. Trip 1 has run from 07:55 on Thursday 1 October without resetting, so each update here is the change in its centre-screen totals since the last full reading. Trip 2 restarts after a long park, not at every stop: on 9 October it ran on through about three hours parked at the office and then the rest of the day without resetting. The centre screen shows whole km rounded down and the cluster one decimal, so the Trip 2 entries for the 8 October evening, 9 October and 10 October use the cluster's 43.8 km, 34.9 km, 60.0 km, 106.4 km and 70.8 km. Trip start times are as shown on the car's clock. Its time setting is off and can't be corrected, so it runs about an hour ahead of Dubai time: on 9 October it read 13:27 in a photo sent at 12:32. On the evening of 9 October the centre screen photo clipped the top of Trip 1's card, so its 200.4 kWh is the 189.1 kWh from the prayers load plus Trip 2's 11.3 kWh change, which agrees with the 12-point battery fall on 94 kWh. The 188.6 kWh on the move is read from partly visible digits and the 11.8 kWh standing completes the total. The full 10 October reading of 215.6 kWh sits 15.2 kWh above it, against 15.0 kWh in Trip 2 for the morning, so the derived figure agrees to within about 0.2 kWh. The Trip 1 split is read in full from the screen on 10 October. On 10 October the photos taken before the drive to gymnastics showed only the cluster and the centre screen's battery figure, so that row has no energy; its 887.7 km was about 1 km on from the evening of 9 October. The photos back home included the centre screen's Trip 1 card, so the gymnastics row shows the 15.2 kWh since the 9 October evening reading, over 71 km. Trip 2 did not reset in between: its 70.8 km includes the first 0.8 km, and Trip 1 at its start, 957.7 minus 70.8, was 886.9 km, which fits the 9 October evening reading. The odometer read 51,153 km, 71 km more than on the evening of 9 October, matching Trip 1. Trip 2's 58 min and Trip 1's 17 h 05 min are from the centre screen, photographed about two minutes after the cluster's 56 min and 17 h 03 min. The home charge of 7 to 8 October is estimated from the battery rising from 44% to 100% on 94 kWh usable. Home charging uses DEWA's 32-fil slab plus the 6-fil fuel surcharge and 5% VAT, AED 0.40 a kWh; your top slab could be 28 to 38 fils. Public charging is AED 0.70 a kWh on AC and AED 1.20 on DC, plus VAT. Charging losses of 10% on AC and 5% on DC are assumptions. Petrol uses a Porsche Cayenne Turbo at 14.5 litres per 100 km on Super 98 and your 2012 Lexus LX 570 at 17 litres on Special 95, as set out in the EV vs petrol view. September totals of 3,000 km and about 650 kWh are from memory and approximate; that month's petrol uses September prices of AED 3.69 for Special 95 and AED 3.80 for Super 98. The highway forecast extends your curve past 88 km/h, so treat it as an estimate. On 26 October only the cluster and the centre screen's battery figure were sent, with no clock in shot. Trip 1's 24 October distance was the centre screen's whole-km 1,904, so the change is 90.7 to 91.6 km. The cluster's 20.8 on 1,995.6 km gives 414.1 to 416.1 kWh on the move, against 398.5 kWh on 24 October, so this load used 15.6 to 17.6 kWh on the move; the board uses the midpoint, 16.6 kWh. The October close is read from photos taken on the evening of Sunday 1 November with no driving on 31 October or 1 November: the cluster gave 2,070.9 km, 40 h 55 min and 20.8 kWh per 100 km, and the centre screen 465.3 kWh total, 431.7 kWh on the move, 33.6 kWh standing and the October split. That screen showed Trip 1 as started on 23 October at 13:34 and the time as Saturday 31 October 19:22. Both are the car's clock, which is now off by more than an hour: the totals run on from 1 October without a reset, and the photos were taken on 1 November. The 75.3 km since 26 October is cluster to cluster; the 166.5 km since 24 October uses that day's whole-km 1,904, so 166.0 to 166.9 km. You confirmed no charging between 26 and 31 October, and a home charge to 100% overnight 1 to 2 November. The November close is one centre-screen photo taken on Tuesday 1 December before any December driving. Trip 1 showed as started on 2 November at 08:48 on the car's clock, with 1,097 km, 22 h 10 min, 49 km/h, 237.2 kWh total, 20.7 kWh standing and the November split. The 216.5 kWh on the move is read from partly visible digits and matches the total less standing use. The centre screen rounds distance down to whole km, so November covered 1,097.0 to 1,097.9 km, which moves the 21.6 by under 0.02. Trip 2 showed as started on 1 December at 08:23 on the car's clock. No battery percentage was in shot, and no DC receipts came through for November.</p>
+  </section>
+
+  <section id="view-vs" class="view" aria-label="EV vs petrol" hidden>
+    <header>
+      <h1>EV vs petrol</h1>
+      <p>Your ZEEKR against a 540 hp petrol equivalent, the G63 from your May comparison and your LX 570. This merges the May energy and CO2 study with this month's real driving.</p>
+    </header>
+
+    <section class="board" aria-label="Cost per 100 km">
+      <div class="board-head"><span>Per 100 km, December prices</span><span>AED</span></div>
+      <div class="brow"><div><div class="gname">Your ZEEKR 001</div><div class="gsub">21.7 kWh, charged at home; November measured 21.6</div></div><div class="gprice">9.61</div></div>
+      <div class="brow"><div><div class="gname">Porsche Cayenne Turbo</div><div class="gsub">14.5 L of Super 98</div></div><div class="gprice">47.56</div></div>
+      <div class="brow"><div><div class="gname">Mercedes-AMG G63</div><div class="gsub">15.9 L of Super 98</div></div><div class="gprice">52.15</div></div>
+      <div class="brow"><div><div class="gname">Lexus LX 570, 2012</div><div class="gsub">17 L of Special 95</div></div><div class="gprice">53.72</div></div>
+    </section>
+
+    <p class="lede">On your real driving, the ZEEKR costs about a fifth of the cheapest petrol match per km, draws under a fifth of the energy and puts out under a third of the CO2, and it is still the quickest of the four from 0 to 100 km/h.</p>
+
+    <div class="tiles">
+      <div class="tile"><div class="k">Saved per month vs Cayenne, AED</div><div class="v">1,140</div><div class="s">1,320 vs the LX 570</div></div>
+      <div class="tile"><div class="k">CO2 avoided per year, tonnes</div><div class="v">8.6</div><div class="s">up to 10.6 vs the LX 570</div></div>
+      <div class="tile"><div class="k">Energy per 100 km, MJ</div><div class="v">87</div><div class="s">petrol 496 to 581</div></div>
+    </div>
+
+    <section class="card">
+      <h2>Petrol benchmarks</h2>
+      <p class="cap">Tight, sourced figures in place of the old 8 to 12 litre spread. WLTP figures are measured with AC off, so the Cayenne Turbo and G63 get about 0.7 L added for your AC use.</p>
+      <div class="kvwrap">
+        <div class="kv"><span class="k">Porsche Cayenne Turbo, 550 PS, the closest petrol match to your 540 hp</span><span class="v">14.5 L per 100 km on Super 98, range 14 to 15</span></div>
+        <div class="kv"><span class="k">Basis</span><span class="v">Official WLTP 13.5 to 14.1, measured with AC off, plus about 0.7 for your AC use</span></div>
+        <div class="kv"><span class="k">Your 2012 Lexus LX 570</span><span class="v">17 L per 100 km on Special 95, range 16.5 to 17.5</span></div>
+        <div class="kv"><span class="k">Basis</span><span class="v">US official 16.8 and owner logs of 16.3, plus a little for Dubai heat</span></div>
+        <div class="kv"><span class="k">Mercedes-AMG G63, 2025, from your May comparison</span><span class="v">15.9 L per 100 km on Super 98, range 15.4 to 16.4</span></div>
+        <div class="kv"><span class="k">Basis</span><span class="v">Official WLTP 14.7 to 15.7, plus about 0.7 for your AC use</span></div>
+      </div>
+      <p class="tnote">Per 100 km at December prices: the Cayenne Turbo-class costs AED 47.56, the G63 AED 52.15, the LX 570 AED 53.72 and your ZEEKR AED 9.61 at home. December's 88-fil cut takes AED 12.76 to 14.96 off each 100 km in the petrol cars.</p>
+    </section>
+
+    <section class="card">
+      <h2>Running cost against petrol</h2>
+      <p class="cap" id="costCap"></p>
+      <div class="mini3" role="group" aria-label="Where you charge" id="srcSeg"></div>
+      <div class="tblwrap">
+        <table class="costtbl">
+          <thead><tr><th>AED</th><th>Per 100 km</th><th>November</th><th>Per month</th></tr></thead>
+          <tbody id="costBody"></tbody>
+        </table>
+      </div>
+      <p class="tnote" id="costNote"></p>
+    </section>
+
+    <section class="card">
+      <h2>Energy per 100 km</h2>
+      <p class="cap">Energy drawn per 100 km: the ZEEKR measured from the plug, petrol at 34.2 MJ a litre, as in the May study.</p>
+      <div style="margin:6px 0 2px"><svg class="bar" viewBox="0 0 360 188" role="img" aria-label="MJ per 100 km by car"><text x="0" y="14" class="slab">Your ZEEKR 001, from the plug</text><rect x="0" y="21" width="39.1" height="16" rx="3" style="fill:var(--teal)"></rect><text x="45.1" y="34" class="slab">87 MJ</text><text x="0" y="60" class="slab">Porsche Cayenne Turbo</text><rect x="0" y="67" width="223.5" height="16" rx="3" style="fill:var(--purple)"></rect><text x="229.5" y="80" class="slab">496 MJ</text><text x="0" y="106" class="slab">Mercedes-AMG G63</text><rect x="0" y="113" width="245.1" height="16" rx="3" style="fill:var(--purple)"></rect><text x="251.1" y="126" class="slab">544 MJ</text><text x="0" y="152" class="slab">Lexus LX 570, 2012</text><rect x="0" y="159" width="262.0" height="16" rx="3" style="fill:var(--purple)"></rect><text x="268.0" y="172" class="slab">581 MJ</text></svg></div>
+      <p class="tnote">The petrol cars draw 5.7 to 6.7 times the ZEEKR's energy. Most of the gap is heat: a petrol engine turns roughly a quarter to a third of its fuel into motion, an EV drivetrain about 85 to 90%. Your ZEEKR is rated at 18.5 to 18.7 kWh per 100 km from the plug and runs at about 24 in Dubai, around 30% above, because the official test is gentle on speed and runs without AC, where EVs give up more of their edge than petrol cars.</p>
+    </section>
+
+    <section class="card">
+      <h2>CO2 per 100 km</h2>
+      <p class="cap">Tailpipe CO2 for petrol at 2.31 kg a litre. The ZEEKR's charging at DEWA's reported grid factor of 0.40 kg per kWh.</p>
+      <div style="margin:6px 0 2px"><svg class="bar" viewBox="0 0 360 188" role="img" aria-label="kg per 100 km by car"><text x="0" y="14" class="slab">Your ZEEKR 001, DEWA grid</text><rect x="0" y="21" width="64.7" height="16" rx="3" style="fill:var(--teal)"></rect><text x="70.7" y="34" class="slab">9.7 kg</text><text x="0" y="60" class="slab">Porsche Cayenne Turbo</text><rect x="0" y="67" width="223.3" height="16" rx="3" style="fill:var(--purple)"></rect><text x="229.3" y="80" class="slab">33.5 kg</text><text x="0" y="106" class="slab">Mercedes-AMG G63</text><rect x="0" y="113" width="244.7" height="16" rx="3" style="fill:var(--purple)"></rect><text x="250.7" y="126" class="slab">36.7 kg</text><text x="0" y="152" class="slab">Lexus LX 570, 2012</text><rect x="0" y="159" width="262.0" height="16" rx="3" style="fill:var(--purple)"></rect><text x="268.0" y="172" class="slab">39.3 kg</text></svg></div>
+      <p class="tnote">At 3,000 km a month the ZEEKR puts out about 3.5 tonnes a year, against 12.1 for the Cayenne Turbo, 13.2 for the G63 and 14.1 for the LX 570. That saves 8.6 to 10.6 tonnes a year, so the May study's estimate of about 8 tonnes for building the battery is repaid in 9 to 11 months. At about 53,400 km, by Trip 1's distance since the 51,153 km reading on 10 October, your car has already avoided roughly 13 to 16 tonnes, if its past driving looked like today's.</p>
+    </section>
+
+    <section class="card">
+      <h2>Performance</h2>
+      <p class="cap">Manufacturer figures; the LX 570's 0 to 100 is DriveArabia's road test.</p>
+      <div class="tblwrap">
+        <table class="mtbl">
+          <thead><tr><th>Car</th><th>hp</th><th>Nm</th><th>0 to 100</th></tr></thead>
+          <tbody>
+            <tr><td>ZEEKR 001, 544 PS</td><td>536</td><td>686</td><td>3.8 s</td></tr>
+            <tr><td>Cayenne Turbo, 550 PS</td><td>542</td><td>770</td><td>4.1 s</td></tr>
+            <tr><td>G63, 2025, 585 PS</td><td>577</td><td>850</td><td>4.4 s</td></tr>
+            <tr><td>LX 570, 2012</td><td>362</td><td>530</td><td>8.0 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">Your 540 hp sits about 1% below the Cayenne Turbo's power and gives away 84 to 164 Nm of torque to the Cayenne and G63, yet it is the quickest of the four, because both electric motors deliver full torque from standstill.</p>
+    </section>
+
+    <section class="card">
+      <h2>What changed from the May study</h2>
+      <div class="kvwrap">
+        <div class="kv"><span class="k">EV energy</span><span class="v">Generic EV at 16.5 kWh per 100 km, now your ZEEKR's measured 24.1 from the plug</span></div>
+        <div class="kv"><span class="k">Petrol</span><span class="v">Patrol 5.6 V8 at its official 14.1 L, now your LX 570 at 17 and a 540 hp Cayenne Turbo at 14.5, both adjusted for real use</span></div>
+        <div class="kv"><span class="k">Grid</span><span class="v">0.42 kg CO2 per kWh, now DEWA's reported 0.40</span></div>
+        <div class="kv"><span class="k">G63</span><span class="v">4.5 s in May, 4.4 s for the 2025 car, with 585 PS and 850 Nm</span></div>
+        <div class="kv"><span class="k">Result</span><span class="v">Energy gap 8.1 times in May, 5.7 to 6.7 times now. CO2 gap 4.7 times in May, 3.4 to 4.0 times now</span></div>
+      </div>
+      <p class="tnote">The EV still wins clearly. The May figures flattered it slightly, because they paired an efficient generic EV with an official, AC-off petrol figure.</p>
+    </section>
+
+    <p class="src">Specs for the ZEEKR 001 Performance AWD, Porsche Cayenne Turbo (550 PS), Mercedes-AMG G 63 (2025) and Lexus LX 570 (2012) come from manufacturer data and spec listings; the LX 570's acceleration is DriveArabia's road test. The ZEEKR's energy is September's 21.7 kWh per 100 km at the battery plus 10% charging losses. Petrol energy uses 34.2 MJ a litre and tailpipe CO2 of 2.31 kg a litre; counting refining and transport would widen the gap. The grid factor is DEWA's reported 0.40 kg per kWh; more solar since then likely makes the EV figure conservative. The battery's manufacturing footprint of about 8 tonnes is the May study's estimate.</p>
+  </section>
+
+  <section id="view-fuel" class="view" aria-label="Pump prices" hidden>
+    <header>
+      <h1>UAE pump prices and Brent</h1>
+      <p>12 months to December 2026. AED per litre, VAT included. Updated 1 December 2026.</p>
+    </header>
+
+    <section class="board" aria-label="December 2026 pump prices">
+      <div class="board-head"><span>December 2026</span><span>AED per litre</span></div>
+      <div id="boardRows"></div>
+    </section>
+
+    <p class="lede">Petrol fell 88 fils a litre on 1 December, about 21 to 22%, the biggest cut of the year, and diesel 51 fils to AED 4.24. Spot Brent averaged about $95 in November to the 24th, down 23% on October's $123.93, as Gulf exports recovered and physical cargoes went from about $30 over futures in early October to a discount by 10 November. Super 98 at AED 3.28 is the lowest since March. Diesel fell only half as far, so its premium over Special 95 widened to AED 1.08 a litre.</p>
+
+    <div class="seg" role="group" aria-label="Fuel grade" id="seg"></div>
+
+    <div class="tiles">
+      <div class="tile"><div class="k">Since January</div><div class="v" id="t1v"></div><div class="s" id="t1s"></div></div>
+      <div class="tile"><div class="k">Link to last month's Brent</div><div class="v" id="t2v"></div><div class="s" id="t2s"></div></div>
+      <div class="tile"><div class="k">Each $10 on Brent</div><div class="v" id="t3v"></div><div class="s">per litre, one month later</div></div>
+    </div>
+
+    <section class="card">
+      <h2>The pump follows last month's Brent</h2>
+      <p class="cap">Brent is plotted at the pump month it sets, on an axis scaled to the fitted link. Where the lines part, the pump is running above or below what crude explains. Petrol sat about 40 fils above the line from August to October, then 11 fils below it in November and 20 below in December. Tap a month.</p>
+      <svg class="chart" id="c1" viewBox="0 0 360 236" role="img" aria-label="Pump price against prior-month Brent, January to December 2026" tabindex="0"></svg>
+      <div class="readout" id="r1" aria-live="polite"></div>
+      <div class="legend"><span><span class="sw" id="swRetail"></span>Pump price, AED</span><span><span class="sw" style="background:var(--purple)"></span>Brent, prior month, $ per barrel</span></div>
+    </section>
+
+    <section class="card">
+      <h2>How tight the link is</h2>
+      <p class="cap">Each dot is one month. Against last month's Brent the dots sit close to the fitted line. Switch to the same month and they spread out, which is the pricing lag at work.</p>
+      <div class="mini" role="group" aria-label="Brent timing" id="lagSeg">
+        <button type="button" data-lag="1" aria-pressed="true">Last month's Brent</button>
+        <button type="button" data-lag="0" aria-pressed="false">Same month's Brent</button>
+      </div>
+      <svg class="chart" id="c3" viewBox="0 0 360 250" role="img" aria-label="Pump price against Brent, one dot per month, with fitted line" tabindex="0"></svg>
+      <div class="readout" id="r3" aria-live="polite"></div>
+      <div class="legend"><span><span class="dsw" id="swDot"></span>One month of pump prices</span><span><span class="sw" style="background:var(--purple)"></span>Fitted line</span></div>
+    </section>
+
+    <section class="card">
+      <h2>Where each litre's money goes</h2>
+      <p class="cap">Crude content at last month's Brent, then refining, freight and retail, then 5% VAT. From June to October the middle slice did most of the growing. On Super 98 it fell to 1.10 in November and 0.93 in December, back inside its pre-war range of 0.8 to 1.1.</p>
+      <svg class="chart" id="c2" viewBox="0 0 360 214" role="img" aria-label="Pump price split into crude, refining and retail, and VAT by month" tabindex="0"></svg>
+      <div class="readout" id="r2" aria-live="polite"></div>
+      <div class="legend"><span><span class="sq" style="background:var(--purple)"></span>Crude</span><span><span class="sq" style="background:var(--teal)"></span>Refining, freight, retail</span><span><span class="sq" style="background:var(--vat)"></span>VAT</span></div>
+    </section>
+
+    <section class="card">
+      <h2>Cumulative change since January</h2>
+      <p class="cap">The January to November comparison, now with December added.</p>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>Grade</th><th>Jan</th><th>Nov</th><th>Dec</th><th>Jan to Nov</th><th>Jan to Dec</th></tr></thead>
+          <tbody>
+            <tr><td>Super 98</td><td>2.53</td><td>4.16</td><td>3.28</td><td>+1.63<small>+64.4%</small></td><td>+0.75<small>+29.6%</small></td></tr>
+            <tr><td>Special 95</td><td>2.42</td><td>4.04</td><td>3.16</td><td>+1.62<small>+66.9%</small></td><td>+0.74<small>+30.6%</small></td></tr>
+            <tr><td>E-Plus 91</td><td>2.34</td><td>3.97</td><td>3.09</td><td>+1.63<small>+69.7%</small></td><td>+0.75<small>+32.1%</small></td></tr>
+            <tr><td>Diesel</td><td>2.55</td><td>4.75</td><td>4.24</td><td>+2.20<small>+86.3%</small></td><td class="hot">+1.69<small>+66.3%</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">Against February, the last month before the war, petrol is up 34 to 37% and diesel 68%. Diesel's AED 4.80 in October remains the record.</p>
+    </section>
+
+    <section class="card">
+      <h2>Macro: from blocked crude to short diesel</h2>
+      <ol class="tl">
+        <li><span class="dt">28 Feb</span><p>War with Iran begins. Tanker traffic through the Strait of Hormuz stops.</p></li>
+        <li><span class="dt">Mar</span><p>Brent passes $100 on 12 March and ends the quarter near $118, the largest quarterly rise after inflation in data back to 1988. OPEC output falls 27% as 7.9 million barrels a day goes offline.</p></li>
+        <li><span class="dt">1 May</span><p>The UAE leaves OPEC and OPEC+. Little effect on price at first, because Hormuz caps what Gulf producers can ship.</p></li>
+        <li><span class="dt">17 Jun</span><p>The US and Iran sign a 14-point deal. Brent falls through June, and July petrol drops 14% and diesel 17%.</p></li>
+        <li><span class="dt">Aug</span><p>The 60-day ceasefire expires with no extension. US strikes on Iran resume and Houthi attacks on Red Sea oil infrastructure step up.</p></li>
+        <li><span class="dt">Sep</span><p>Spot Brent peaks above $130 in mid-September and averages about $114. Physical cargoes trade $20 to $26 above futures. Crude through Hormuz recovers to about 13 million barrels a day, close to pre-war levels.</p></li>
+        <li><span class="dt">30 Sep</span><p>US-Iran talks stall, with Qatar mediating. Brent futures end September up about 14%.</p></li>
+        <li><span class="dt">1 Oct</span><p>Petrol rises about 16% and diesel 12%, to a record AED 4.80.</p></li>
+        <li><span class="dt">Oct</span><p>Spot Brent averages $124, up 9% on September. The physical premium over futures falls from $33 on 2 October to about $6 by 20 October. Futures touch $117 on 23 October and end the month at $113.</p></li>
+        <li><span class="dt">1 Nov</span><p>Petrol falls 24 fils, about 5.5%, after three months of rises. Diesel eases 5 fils to AED 4.75.</p></li>
+        <li><span class="dt">Nov</span><p>Futures fall 16% in the first week, the steepest weekly drop since the start of Covid, and Dated Brent slips to a discount to futures by 10 November. Saudi Arabia reports October output up 26% and Iraq a wartime high. On 8 November Trump calls fresh attacks on Iran highly unlikely while talks progress. Iran strikes a US helicopter base in Bahrain on 15 November, and its Revolutionary Guards say two tankers hit mines in Hormuz the next day. Spot still averages about $95 to the 24th, down 23% on October.</p></li>
+        <li><span class="dt">1 Dec</span><p>Petrol falls 88 fils, about 22%, the biggest cut of the year. Diesel falls 51 fils, about 11%, to AED 4.24.</p></li>
+      </ol>
+      <p class="cap" style="margin-top:8px">Gulf crude is flowing near pre-war levels through workarounds, and the physical squeeze that lifted the pump from August to October has unwound: spot fell 23% in November and petrol followed a month later. Diesel is the exception. Ukrainian drone strikes on Russian refineries, at least seven since late October, are worsening a global diesel squeeze, so diesel fell half as far as petrol.</p>
+    </section>
+
+    <section class="card">
+      <h2>Micro: what sets the pump price</h2>
+      <div class="pt"><h3>A one-month lag, by design</h3><p>The Fuel Price Committee sets each month from the prior month's average global price, adds distribution costs, then 5% VAT. The data shows it: petrol correlates 0.88 with last month's Brent and 0.59 with the same month. Diesel runs 0.94 against 0.72. The committee has now priced petrol below the rule two months running, 11 fils under it in November and 20 in December, after sitting about 40 above it from August to October.</p></div>
+      <div class="pt"><h3>Rule of thumb</h3><p>Each $10 on Brent moves petrol about AED 0.27 a litre and diesel about AED 0.41, one month later. Crude content alone is worth AED 0.24 with VAT, so diesel moves about 1.7 times as hard as crude.</p></div>
+      <div class="pt"><h3>Crude is not the whole bill</h3><p>From August to October petrol priced 40 to 43 fils above what Brent alone explains. On Super 98 the non-crude slice ran at AED 1.3 to 1.6 a litre from June to October, against 0.8 to 1.1 before the war. It fell to 1.10 in November and 0.93 in December, back inside the pre-war range. Diesel went the other way: its non-crude slice rose from 1.66 to 1.84 as crude fell, which fits a tight global diesel market.</p></div>
+      <div class="pt"><h3>Household</h3><p>A 62-litre tank of Special 95 costs AED 196 in December, against AED 250 in November and AED 150 in January.</p></div>
+      <div class="pt"><h3>Fleets</h3><p>Diesel is up 66% on January. Its premium over Special 95 widens to AED 1.08 a litre, from 0.71 in November, against 0.13 to 0.27 before the war and a peak of 1.41 in April. A diesel budget set at January rates now covers 60% of the bill.</p></div>
+    </section>
+
+    <section class="card">
+      <h2>What to watch for January</h2>
+      <div class="pt"><h3>How December played out</h3><p>Last month's path assumed a $115 average and pointed to about AED 4.04 for Super 98 and 4.76 for diesel. Spot averaged about $95 to 24 November instead, down 23% on October. At that level the same rule gives about 3.50 for Super 98 and 3.97 for diesel. The committee set 3.28 and 4.24: petrol 22 fils below the rule, diesel 27 above it.</p></div>
+      <div class="pt"><h3>31 December announcement</h3><p>January prices off December averages. Spot ran at $91 to $95 in the last week of data, against $107 on 2 November. If December averages near $92, the fitted rule gives about AED 3.40 for Super 98 and 3.86 for diesel. Read both as the level crude alone explains: petrol has priced 11 to 20 fils below it for two months, and diesel 26 fils above it in December.</p></div>
+      <div class="pt"><h3>Diesel is the main risk</h3><p>Diesel fell 11% to petrol's 22%, and its premium over Special 95 widened to AED 1.08 a litre. Ukrainian strikes on Russian refineries keep the global diesel market tight. The mid-November attacks around Hormuz show the Gulf route is still exposed, so any new disruption would show up in diesel first.</p></div>
+    </section>
+
+    <p class="src">UAE prices are from the Fuel Price Committee via WAM, Gulf News and The National, and include 5% VAT. November prices are from Khaleej Times and Arabian Business, 31 October. December prices are from WAM's 30 November report via Edge Consultancy and Nukta. Brent is the Europe Brent spot FOB monthly average, the EIA series via FRED, with October now EIA's final $123.93 and November averaged over 17 trading days to 24 November, $95.04. Futures, physical premiums and Hormuz flows are from Energy Intelligence, Marketplace, Trading Economics, WAM, ShareTrader, Shanaka's Oil &amp; Gas Letter of 25 October, 24/7 Wall St of 4 November, the New Straits Times of 10 November and Bloomberg via Energy Connects of 12 November. Correlations use 12 monthly pairs, January to December 2026, so read them as directional. The January figures apply the fitted rule of thumb and are not a forecast.</p>
+  </section>
+</div>
+
+<script>
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const LBL=i=>MON[i]+" 2026";
+const BLBL=["Dec 2025","Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026"];
+const BRENT=[62.54,66.60,70.89,103.13,117.29,107.14,85.40,83.76,91.08,114.16,123.93,95.04];
+const GR={
+  s98:{name:"Super 98",v:[2.53,2.45,2.59,3.39,3.66,3.95,3.40,3.60,3.80,4.40,4.16,3.28],rec:4.63},
+  s95:{name:"Special 95",v:[2.42,2.33,2.48,3.28,3.55,3.83,3.29,3.49,3.69,4.28,4.04,3.16],rec:4.52},
+  e91:{name:"E-Plus 91",v:[2.34,2.26,2.40,3.20,3.48,3.76,3.21,3.41,3.61,4.21,3.97,3.09],rec:4.44},
+  dsl:{name:"Diesel",v:[2.55,2.52,2.72,4.69,4.69,4.33,3.60,3.80,4.30,4.80,4.75,4.24],rec:4.76}
+};
+const ORDER=["s98","s95","e91","dsl"];
+const CONV=3.6725/158.987;
+const NS="http://www.w3.org/2000/svg";
+let cur="s98",sel=11,lag=true,scatPts=[];
+
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+function pearson(x,y){const mx=mean(x),my=mean(y);let sxy=0,sxx=0,syy=0;for(let i=0;i<x.length;i++){const dx=x[i]-mx,dy=y[i]-my;sxy+=dx*dy;sxx+=dx*dx;syy+=dy*dy}return sxy/Math.sqrt(sxx*syy)}
+function fit(x,y){const mx=mean(x),my=mean(y);let sxy=0,sxx=0;for(let i=0;i<x.length;i++){sxy+=(x[i]-mx)*(y[i]-my);sxx+=(x[i]-mx)*(x[i]-mx)}const b=sxy/sxx;return{a:my-b*mx,b:b}}
+function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function tx(parent,x,y,s,cls,anchor){const t=mk("text",{x:x,y:y,"class":cls,"text-anchor":anchor||"start"},parent);t.textContent=s;return t}
+const sign=x=>(x>=0?"+":"")+x.toFixed(2);
+const pct=(a,b)=>(b-a)/a*100;
+const clamp=i=>Math.max(0,Math.min(11,i));
+
+function board(){
+  const box=document.getElementById("boardRows");box.innerHTML="";
+  for(const k of ORDER){
+    const g=GR[k],o=g.v[11],s=g.v[10],hot=o>g.rec;
+    const peak=Math.max(...g.v.slice(0,11));
+    const recNote=hot?"Record, above "+g.rec.toFixed(2)+" in July 2022":peak>g.rec?Math.round((peak-o)*100)+" fils below October's record "+peak.toFixed(2):Math.round((g.rec-o)*100)+" fils below the July 2022 record";
+    const pc=pct(s,o);
+    const row=document.createElement("div");row.className="brow";
+    row.innerHTML='<div><div class="gname">'+g.name+'</div><div class="gsub'+(hot?' hot':'')+'">'+sign(o-s)+' on November, '+(pc>=0?'+':'')+pc.toFixed(1)+'%<br>'+recNote+'</div></div><div class="gprice'+(hot?' hot':'')+'">'+o.toFixed(2)+'</div>';
+    box.appendChild(row);
+  }
+}
+
+function seg(){
+  const box=document.getElementById("seg");box.innerHTML="";
+  for(const k of ORDER){
+    const b=document.createElement("button");b.type="button";b.textContent=GR[k].name;
+    b.setAttribute("aria-pressed",k===cur?"true":"false");
+    b.addEventListener("click",()=>{cur=k;render()});
+    box.appendChild(b);
+  }
+}
+
+document.querySelectorAll("#lagSeg button").forEach(b=>b.addEventListener("click",()=>{
+  lag=b.dataset.lag==="1";
+  document.querySelectorAll("#lagSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+  drawScatter();
+}));
+
+function tiles(){
+  const v=GR[cur].v;
+  const p1=pct(v[0],v[11]);document.getElementById("t1v").textContent=(p1>=0?"+":"")+p1.toFixed(1)+"%";
+  document.getElementById("t1s").textContent="AED "+v[0].toFixed(2)+" to "+v[11].toFixed(2);
+  document.getElementById("t2v").textContent="r "+pearson(BRENT,v).toFixed(2);
+  document.getElementById("t2s").textContent="same month r "+pearson(BRENT.slice(1),v.slice(0,11)).toFixed(2);
+  document.getElementById("t3v").textContent="AED "+(fit(BRENT,v).b*10).toFixed(2);
+}
+
+const D1={W:360,H:236,L:34,R:36,T:28,B:24};
+const px1=i=>D1.L+i*(D1.W-D1.L-D1.R)/11;
+function drawLine(){
+  const svg=document.getElementById("c1");svg.innerHTML="";
+  const g=GR[cur],v=g.v,f=fit(BRENT,v),isD=cur==="dsl";
+  const lo=Math.floor(Math.min(...v)*2)/2,hi=Math.ceil(Math.max(...v)*2)/2;
+  const Y=a=>D1.T+(hi-a)/(hi-lo)*(D1.H-D1.T-D1.B);
+  const YB=b=>Y(f.a+f.b*b);
+  for(let t=lo;t<=hi+1e-9;t+=0.5){mk("line",{x1:D1.L,x2:D1.W-D1.R,y1:Y(t),y2:Y(t),"class":"grid"},svg);tx(svg,D1.L-6,Y(t)+4,t.toFixed(1),"axis","end")}
+  const bmin=(lo-f.a)/f.b,bmax=(hi-f.a)/f.b;
+  for(let b=Math.ceil(bmin/20)*20;b<=bmax+1e-9;b+=20){tx(svg,D1.W-D1.R+5,YB(b)+4,"$"+b,"axis axis-b","start")}
+  for(let i=0;i<12;i+=2){tx(svg,px1(i),D1.H-6,MON[i],"axis","middle")}
+  const mark=(i,label)=>{const mx=(px1(i)+px1(i+1))/2;mk("line",{x1:mx,x2:mx,y1:D1.T-12,y2:D1.H-D1.B,"class":"marker"},svg);tx(svg,mx+4,D1.T-16,label,"note","start")};
+  mark(2,"War 28 Feb");mark(5,"Deal 17 Jun");
+  let pb="",pr="";
+  for(let i=0;i<12;i++){pb+=(i?"L":"M")+px1(i).toFixed(1)+" "+YB(BRENT[i]).toFixed(1);pr+=(i?"L":"M")+px1(i).toFixed(1)+" "+Y(v[i]).toFixed(1)}
+  mk("path",{d:pb,"class":"brent"},svg);
+  mk("line",{x1:px1(sel),x2:px1(sel),y1:D1.T,y2:D1.H-D1.B,"class":"guide"},svg);
+  mk("path",{d:pr,"class":"retail"+(isD?" d":"")},svg);
+  for(let i=0;i<12;i++){mk("circle",{cx:px1(i),cy:Y(v[i]),r:i===sel?4.6:2.6,"class":"dot"+(isD?" d":"")},svg)}
+  tx(svg,px1(11)-7,Y(v[11])+(v[11]<v[10]?17:-9),v[11].toFixed(2),"endlab","end");
+  const fitted=f.a+f.b*BRENT[sel],gap=v[sel]-fitted;
+  document.getElementById("r1").textContent=LBL(sel)+": "+g.name+" at AED "+v[sel].toFixed(2)+", priced off "+BLBL[sel]+" Brent at $"+BRENT[sel].toFixed(2)+". Brent alone points to AED "+fitted.toFixed(2)+", so the pump is "+Math.abs(gap).toFixed(2)+(gap>=0?" above":" below")+" the fit.";
+  document.getElementById("swRetail").style.background=isD?"var(--orange)":"var(--teal)";
+}
+
+const D3={W:360,H:250,L:34,R:14,T:12,B:36};
+function drawScatter(){
+  const svg=document.getElementById("c3");svg.innerHTML="";
+  const g=GR[cur],v=g.v,isD=cur==="dsl";
+  const pts=[];
+  if(lag){for(let i=0;i<12;i++)pts.push({i:i,x:BRENT[i],y:v[i],b:BLBL[i]})}
+  else{for(let i=0;i<11;i++)pts.push({i:i,x:BRENT[i+1],y:v[i],b:BLBL[i+1]})}
+  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),f=fit(xs,ys),rr=pearson(xs,ys);
+  const xlo=60,xhi=140,lo=Math.floor(Math.min(...v)*2)/2,hi=Math.ceil(Math.max(...v)*2)/2;
+  const X=b=>D3.L+(b-xlo)/(xhi-xlo)*(D3.W-D3.L-D3.R);
+  const Y=a=>D3.T+(hi-a)/(hi-lo)*(D3.H-D3.T-D3.B);
+  for(let t=lo;t<=hi+1e-9;t+=0.5){mk("line",{x1:D3.L,x2:D3.W-D3.R,y1:Y(t),y2:Y(t),"class":"grid"},svg);tx(svg,D3.L-6,Y(t)+4,t.toFixed(1),"axis","end")}
+  for(let b=xlo;b<=xhi;b+=20){mk("line",{x1:X(b),x2:X(b),y1:D3.T,y2:D3.H-D3.B,"class":"grid"},svg);tx(svg,X(b),D3.H-D3.B+15,"$"+b,"axis axis-b","middle")}
+  tx(svg,D3.W-D3.R,D3.H-3,(lag?"Last month's":"Same month's")+" Brent, $ per barrel","axis","end");
+  const yAt=x=>f.a+f.b*x;
+  let xa=xlo,xb=xhi;
+  if(yAt(xa)<lo)xa=(lo-f.a)/f.b;
+  if(yAt(xb)>hi)xb=(hi-f.a)/f.b;
+  mk("line",{x1:X(xa),y1:Y(yAt(xa)),x2:X(xb),y2:Y(yAt(xb)),"class":"fitline"},svg);
+  scatPts=[];
+  for(const p of pts){const cx=X(p.x),cy=Y(p.y);scatPts.push({i:p.i,px:cx,py:cy});mk("circle",{cx:cx,cy:cy,r:p.i===sel?6:4.2,"class":"sdot"+(isD?" d":"")+(p.i===sel?" on":"")},svg)}
+  const sp=pts.find(p=>p.i===sel);
+  if(sp){const cx=X(sp.x),cy=Y(sp.y),right=cx>D3.W-110;tx(svg,right?cx-10:cx+10,cy-9,LBL(sp.i)+" pump","slab",right?"end":"start")}
+  const head="r "+rr.toFixed(2)+" across "+pts.length+" months. ";
+  const body=lag?"Each $10 on last month's Brent adds AED "+(f.b*10).toFixed(2)+" a litre. ":"Same-month Brent explains far less, which shows the pricing lag. ";
+  const det=sp?LBL(sp.i)+": "+g.name+" at AED "+sp.y.toFixed(2)+" against "+sp.b+" Brent at $"+sp.x.toFixed(2)+".":"December has no same-month Brent yet. Pick another month.";
+  document.getElementById("r3").textContent=head+body+det;
+  document.getElementById("swDot").style.background=isD?"var(--orange)":"var(--teal)";
+}
+
+const D2={W:360,H:214,L:30,R:8,T:14,B:24};
+const step2=(D2.W-D2.L-D2.R)/12;
+function drawStack(){
+  const svg=document.getElementById("c2");svg.innerHTML="";
+  const g=GR[cur],v=g.v,hi=5,bw=step2*0.62;
+  const Y=a=>D2.T+(hi-a)/hi*(D2.H-D2.T-D2.B);
+  for(let t=0;t<=hi;t++){mk("line",{x1:D2.L,x2:D2.W-D2.R,y1:Y(t),y2:Y(t),"class":"grid"},svg);tx(svg,D2.L-5,Y(t)+4,String(t),"axis","end")}
+  for(let i=0;i<12;i++){
+    const crude=BRENT[i]*CONV,ex=v[i]/1.05,cls=i===sel?"":" dim",x=D2.L+i*step2+step2*0.19;
+    mk("rect",{x:x,y:Y(crude),width:bw,height:Y(0)-Y(crude),"class":"s-crude"+cls},svg);
+    mk("rect",{x:x,y:Y(ex),width:bw,height:Y(crude)-Y(ex),"class":"s-other"+cls},svg);
+    mk("rect",{x:x,y:Y(v[i]),width:bw,height:Y(ex)-Y(v[i]),"class":"s-vat"+cls},svg);
+    if(i%2===0)tx(svg,x+bw/2,D2.H-6,MON[i],"axis","middle");
+  }
+  const crude=BRENT[sel]*CONV,ex=v[sel]/1.05;
+  document.getElementById("r2").textContent=LBL(sel)+", "+g.name+" at AED "+v[sel].toFixed(2)+": crude "+crude.toFixed(2)+", refining, freight and retail "+(ex-crude).toFixed(2)+", VAT "+(v[sel]-ex).toFixed(2)+". Crude is "+Math.round(crude/v[sel]*100)+"% of the pump price.";
+}
+
+const c1=document.getElementById("c1"),c2=document.getElementById("c2"),c3=document.getElementById("c3");
+const vxOf=(svg,e,W)=>{const r=svg.getBoundingClientRect();return (e.clientX-r.left)/r.width*W};
+c1.addEventListener("click",e=>{sel=clamp(Math.round((vxOf(c1,e,D1.W)-D1.L)/((D1.W-D1.L-D1.R)/11)));drawAll()});
+c2.addEventListener("click",e=>{sel=clamp(Math.floor((vxOf(c2,e,D2.W)-D2.L)/step2));drawAll()});
+c3.addEventListener("click",e=>{const r=c3.getBoundingClientRect(),vx=(e.clientX-r.left)/r.width*D3.W,vy=(e.clientY-r.top)/r.height*D3.H;let best=null,bd=Infinity;for(const p of scatPts){const d=(p.px-vx)*(p.px-vx)+(p.py-vy)*(p.py-vy);if(d<bd){bd=d;best=p}}if(best){sel=best.i;drawAll()}});
+function keys(e){if(e.key==="ArrowLeft"){sel=clamp(sel-1);drawAll();e.preventDefault()}if(e.key==="ArrowRight"){sel=clamp(sel+1);drawAll();e.preventDefault()}}
+[c1,c2,c3].forEach(c=>c.addEventListener("keydown",keys));
+function drawAll(){drawLine();drawScatter();drawStack()}
+function render(){seg();tiles();drawAll()}
+board();render();
+
+/* My ZEEKR */
+const USABLE=94;
+const MONTH={km:3000,kwh:650,s95:3.69,s98:3.80};
+const OCT={km:2070.9,kwh:465.3,mv:431.7,st:33.6,ac:10.1,s95:4.28,s98:4.40,dc:31.725,dcAED:39.97};
+const NOV={km:1097,kwh:237.2,mv:216.5,st:20.7,ac:6.0,s95:4.04,s98:4.16,dc:0,dcAED:0};
+const RATES={home:{name:"home",short:"Home",lead:"Charging at home",rate:(0.32+0.06)*1.05,loss:0.90},ac:{name:"public AC",short:"Public AC",lead:"Charging on public AC",rate:0.735,loss:0.90},dc:{name:"public DC",short:"Public DC",lead:"Charging on public DC",rate:1.26,loss:0.95}};
+const PETROL=[{name:"Cayenne Turbo-class, Super 98",lp:14.5,price:3.28,nov:4.16,chg:-0.88},{name:"Lexus LX 570, Special 95",lp:17.0,price:3.16,nov:4.04,chg:-0.88}];
+const PTS=[
+  {id:"n1",label:"Highway run",when:"November 2025",km:292,kmh:77,kwh:59.6,kind:"past"},
+  {id:"n2",label:"Evening run",when:"November 2025",km:140,kmh:68,kwh:28.2,kind:"past"},
+  {id:"n3",label:"Town driving over five days",when:"November 2025",km:132,kmh:54,kwh:23.4,kind:"past"},
+  {id:"o1",label:"07:55 leg",when:"Thursday 1 October",km:30,kmh:88,kwh:6.6,kind:"now"},
+  {id:"p1",label:"Update to Fri 2 Oct, office",when:"since the first photo on Thu 1 Oct",km:308,kmh:73,kwh:70.9,kind:"hot",why:"the 1 October highway heat and AC explain the gap."},
+  {id:"p2",label:"Update to Tue 6 Oct, 08:13",when:"since the Fri 2 Oct load",km:206,kmh:49,kwh:44.6,kind:"hot",why:"town driving, AC and waiting time explain the gap."},
+  {id:"p3",label:"Update to Wed 7 Oct, home",when:"since Tue 6 Oct, 08:13",km:148,kmh:47,kwh:32.7,kind:"hot",why:"evening traffic, AC and 2.2 kWh used standing explain the gap."},
+  {id:"p4",label:"Update to Thu 8 Oct, home",when:"since Thu 8 Oct, 08:18",km:88,kmh:43,kwh:19.6,kind:"hot",why:"school-run traffic, AC and 1.1 kWh used standing explain the gap."},
+  {id:"p5",label:"Update to Fri 9 Oct, office",when:"since Thu 8 Oct, home",km:35,kmh:79,kwh:8.3,kind:"hot",why:"AC and 0.5 kWh used standing explain the gap."},
+  {id:"p6",label:"Update to Fri 9 Oct, prayers",when:"since Fri 9 Oct, office",km:25,kmh:47,kwh:6.1,kind:"hot",why:"midday AC, battery cooling and 0.5 kWh used standing explain the gap."},
+  {id:"p7",label:"Update to Fri 9 Oct, home",when:"since Fri 9 Oct, prayers",km:46,kmh:39,kwh:11.3,kind:"hot",why:"evening AC and stop-start traffic explain the gap."},
+  {id:"p8",label:"Update to Sat 10 Oct, gymnastics and back",when:"since Fri 9 Oct, home",km:71,kmh:72,kwh:15.2,kind:"hot",why:"AC at 8.7% and 0.4 kWh used standing explain the small gap."},
+  {id:"p9",label:"Update to Sat 24 Oct, 10:45",when:"since Sat 10 Oct, home",km:947,kmh:45,kwh:213.7,kind:"hot",why:"two weeks of town driving, AC near 10% and about 19 kWh used standing explain the gap."},
+  {id:"p10",label:"Update to Mon 26 Oct, morning",when:"since Sat 24 Oct, 10:45",km:91,kmh:68,kwh:16.6,kind:"hot",why:"this one sits below the curve. It is an estimate from the cluster's on-the-move average, rounded to 0.1, so the true figure is 17.0 to 19.4, and it leaves out standing use."},
+  {id:"p11",label:"October close, Sat 31 Oct",when:"since Mon 26 Oct, morning",km:75.3,kmh:48,kwh:16.6,kind:"hot",why:"on the move only; the 2.8 kWh standing since 24 October would lift it to 25.8."},
+  {id:"q1",label:"November total",when:"Trip 1 from Mon 2 Nov 08:48 to the close",km:1097,kmh:49,kwh:237.2,kind:"hot",why:"standing use of 1.9 kWh per 100 km explains about half the gap, and AC at 6.0%, against about 1% last November, about a quarter."}
+];
+const SPLITS=[
+  {id:"s1",btn:"1 Oct 07:55",cap:"Thu 1 Oct, first photo, Trip 1: 6.6 kWh over 30 km, split by system.",kwh:6.6,split:{drive:93.9,ac:3.0,lv:3.0,batt:0.0,other:0.1}},
+  {id:"s2",btn:"1 Oct pm",cap:"Thu 1 Oct, Trip 2 from 15:29: 34.5 kWh over 147 km, split by system.",kwh:34.5,split:{drive:83.1,ac:9.7,lv:5.6,batt:1.4,other:0.2}},
+  {id:"s5",btn:"6 Oct school",cap:"Tue 6 Oct, Trip 2 at school: 3.6 kWh over 17 km, split by system.",kwh:3.6,split:{drive:80.0,ac:11.4,lv:8.5,batt:0.0,other:0.1}},
+  {id:"s6",btn:"6 Oct office",cap:"Tue 6 Oct, Trip 2 at the office: 8.1 kWh over 44 km, split by system.",kwh:8.1,split:{drive:82.7,ac:9.8,lv:7.4,batt:0.0,other:0.1}},
+  {id:"s7",btn:"7 Oct home",cap:"Wed 7 Oct, Trip 2 from 18:10: 8.2 kWh over 35 km, split by system.",kwh:8.2,split:{drive:81.4,ac:11.1,lv:7.4,batt:0.0,other:0.1}},
+  {id:"s8",btn:"8 Oct home",cap:"Thu 8 Oct, Trip 2 from 16:15, home via school: 10.6 kWh over 43.8 km, split by system.",kwh:10.6,split:{drive:75.9,ac:13.4,lv:8.6,batt:1.9,other:0.2}},
+  {id:"s9",btn:"9 Oct office",cap:"Fri 9 Oct, Trip 2 from 09:55, at the office: 8.2 kWh over 34.9 km, split by system.",kwh:8.2,split:{drive:87.5,ac:7.5,lv:5.0,batt:0.0,other:0.0}},
+  {id:"s10",btn:"9 Oct prayers",cap:"Fri 9 Oct, Trip 2 from 09:55, at prayers: 14.3 kWh over 60.0 km, split by system.",kwh:14.3,split:{drive:81.5,ac:11.3,lv:6.3,batt:0.7,other:0.2}},
+  {id:"s11",btn:"9 Oct home",cap:"Fri 9 Oct, Trip 2 from 09:55, the whole day, at home: 25.6 kWh over 106.4 km, split by system.",kwh:25.6,split:{drive:77.7,ac:12.6,lv:8.3,batt:1.1,other:0.3}},
+  {id:"s12",btn:"10 Oct gym",cap:"Sat 10 Oct, Trip 2 from 10:31, to gymnastics and back: 15.0 kWh over 70.8 km, split by system.",kwh:15.0,split:{drive:86.4,ac:8.7,lv:4.7,batt:0.0,other:0.2}},
+  {id:"s4",btn:"October",cap:"October, Trip 1 from Thu 1 Oct 07:55 to the Sat 31 Oct close: 465.3 kWh over 2,070.9 km, split by system. 431.7 kWh on the move, 33.6 kWh standing.",kwh:465.3,split:{drive:80.5,ac:10.1,lv:8.7,batt:0.5,other:0.2}},
+  {id:"s13",btn:"November",cap:"November, Trip 1 from Mon 2 Nov 08:48 to the close: 237.2 kWh over 1,097 km, split by system. 216.5 kWh on the move, 20.7 kWh standing.",kwh:237.2,split:{drive:83.4,ac:6.0,lv:10.3,batt:0.1,other:0.2}}
+];
+const SPLIT=[["drive","Driving","var(--teal)"],["ac","Air conditioning","var(--sky)"],["lv","12-volt systems: screens, lights, computers","var(--purple)"],["batt","Battery heating and cooling","var(--orange)"],["other","Other","var(--vat)"]];
+let evSel="q1",splitSel="s13",src="home",evPts=[];
+const effOf=t=>t.kwh/t.km*100;
+const chargeCost=(kwh,r)=>kwh/r.loss*r.rate;
+const r5=x=>Math.round(x/5)*5,r10=x=>Math.round(x/10)*10,r100=x=>Math.round(x/100)*100;
+const fmt=x=>Math.round(x).toLocaleString("en-US");
+const mEff=()=>MONTH.kwh/MONTH.km*100;
+function curves(){const p=PTS.filter(t=>t.kind!=="hot"),xs=p.map(t=>t.kmh),ys=p.map(effOf);return{lin:fit(xs,ys),quad:fit(xs.map(v=>v*v),ys)}}
+const cLin=(c,v)=>c.lin.a+c.lin.b*v,cQuad=(c,v)=>c.quad.a+c.quad.b*v*v;
+
+const DE={W:360,H:240,L:34,R:12,T:18,B:34};
+function evScatter(){
+  const svg=document.getElementById("ec1");svg.innerHTML="";
+  const c=curves(),xlo=30,xhi=130,ylo=15,yhi=30;
+  const X=v=>DE.L+(v-xlo)/(xhi-xlo)*(DE.W-DE.L-DE.R),Y=e=>DE.T+(yhi-e)/(yhi-ylo)*(DE.H-DE.T-DE.B);
+  for(let t=ylo;t<=yhi;t+=5){mk("line",{x1:DE.L,x2:DE.W-DE.R,y1:Y(t),y2:Y(t),"class":"grid"},svg);tx(svg,DE.L-6,Y(t)+4,String(t),"axis","end")}
+  for(let v=40;v<=120;v+=20){mk("line",{x1:X(v),x2:X(v),y1:DE.T,y2:DE.H-DE.B,"class":"grid"},svg);tx(svg,X(v),DE.H-DE.B+15,String(v),"axis","middle")}
+  tx(svg,DE.W-DE.R,DE.H-3,"Average speed, km/h","axis","end");
+  tx(svg,DE.L,DE.T-7,"kWh per 100 km","axis","start");
+  const up=[],dn=[];
+  for(let v=100;v<=125.01;v+=2.5){const a=cLin(c,v),b=cQuad(c,v);up.push([X(v),Y(Math.max(a,b))]);dn.push([X(v),Y(Math.min(a,b))])}
+  mk("polygon",{points:dn.concat(up.reverse()).map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" "),"class":"band"},svg);
+  tx(svg,X(115),Y(Math.min(cLin(c,115),cQuad(c,115)))+18,"Highway forecast","blab","middle");
+  const me=mEff();mk("line",{x1:DE.L,x2:DE.W-DE.R,y1:Y(me),y2:Y(me),"class":"mline"},svg);tx(svg,DE.W-DE.R-4,Y(me)+13,"September average "+me.toFixed(1),"mlab","end");
+  let d="";for(let v=35;v<=125.01;v+=2.5){d+=(v===35?"M":"L")+X(v).toFixed(1)+" "+Y(cQuad(c,v)).toFixed(1)}
+  mk("path",{d:d,"class":"fitline"},svg);
+  evPts=[];
+  for(const t of PTS){const px=X(t.kmh),py=Y(effOf(t));evPts.push({id:t.id,px:px,py:py});mk("circle",{cx:px,cy:py,r:t.id===evSel?6:4.6,"class":"pdot"+(t.kind==="past"?" past":t.kind==="hot"?" hot":"")+(t.id===evSel?" on":"")},svg)}
+  const s=PTS.find(t=>t.id===evSel),pred=cQuad(c,s.kmh);
+  document.getElementById("er1").textContent=s.label+", "+s.when+": "+(s.km>=1000?fmt(s.km):s.km)+" km at "+s.kmh+" km/h, "+effOf(s).toFixed(1)+" kWh per 100 km. Your curve gives "+pred.toFixed(1)+" at that speed"+(s.kind==="hot"?"; "+s.why:".");
+}
+
+function evSplit(){
+  const seg=document.getElementById("splitSeg");seg.innerHTML="";
+  for(const t of SPLITS){const b=document.createElement("button");b.type="button";b.textContent=t.btn;b.setAttribute("aria-pressed",t.id===splitSel?"true":"false");b.addEventListener("click",()=>{splitSel=t.id;evSplit()});seg.appendChild(b)}
+  const t=SPLITS.find(x=>x.id===splitSel);
+  document.getElementById("splitCap").textContent=t.cap;
+  const svg=document.getElementById("ec2");svg.innerHTML="";let x=0;
+  for(const [k,,col] of SPLIT){const w=t.split[k]/100*360;if(w>0){mk("rect",{x:x.toFixed(2),y:0,width:w.toFixed(2),height:22,style:"fill:"+col},svg)}x+=w}
+  const rows=document.getElementById("splitRows");rows.innerHTML="";
+  for(const [k,name,col] of SPLIT){const p=t.split[k];const div=document.createElement("div");div.className="splitrow";div.innerHTML='<span class="sq" style="background:'+col+'"></span><span>'+name+'</span><span class="n">'+p.toFixed(1)+'%</span><span class="n">'+(t.kwh*p/100).toFixed(2)+' kWh</span>';rows.appendChild(div)}
+}
+
+function evMonth(){
+  const m=MONTH,o=OCT,n=NOV,H=RATES.home,DC=RATES.dc;
+  const sHome=chargeCost(m.kwh,H),sDc=chargeCost(m.kwh,DC),sC=m.km/100*14.5*m.s98,sL=m.km/100*17*m.s95;
+  const oHome=chargeCost(o.kwh,H),oDc=chargeCost(o.kwh,DC),oAct=o.dcAED+chargeCost(o.kwh-o.dc*DC.loss,H),oC=o.km/100*14.5*o.s98,oL=o.km/100*17*o.s95;
+  const nHome=chargeCost(n.kwh,H),nDc=chargeCost(n.kwh,DC),nAct=n.dcAED+chargeCost(n.kwh-n.dc*DC.loss,H),nC=n.km/100*14.5*n.s98,nL=n.km/100*17*n.s95;
+  const co2=(km,wall)=>[km/100*14.5*2.31-wall*0.40,km/100*17*2.31-wall*0.40];
+  const sCo=co2(m.km,m.kwh/H.loss),oCo=co2(o.km,o.dc+(o.kwh-o.dc*DC.loss)/H.loss),nCo=co2(n.km,n.dc+(n.kwh-n.dc*DC.loss)/H.loss);
+  const rows=[
+    ["Distance, km",fmt(m.km),fmt(o.km),fmt(n.km)],
+    ["Energy used, kWh","about "+fmt(m.kwh),o.kwh.toFixed(1),n.kwh.toFixed(1)],
+    ["Of which standing, kWh","not read",o.st.toFixed(1),n.st.toFixed(1)],
+    ["Standing share","not read",(o.st/o.kwh*100).toFixed(1)+"%",(n.st/n.kwh*100).toFixed(1)+"%"],
+    ["kWh per 100 km",mEff().toFixed(1),(o.kwh/o.km*100).toFixed(1),(n.kwh/n.km*100).toFixed(1)],
+    ["AC share","not read",o.ac.toFixed(1)+"%",n.ac.toFixed(1)+"%"],
+    ["Full charges at 94 kWh",(m.kwh/USABLE).toFixed(1),(o.kwh/USABLE).toFixed(1),(n.kwh/USABLE).toFixed(1)],
+    ["Charging at home rates, AED",fmt(r5(sHome)),fmt(r5(oHome)),fmt(r5(nHome))],
+    ["Charging as paid, AED","not known",fmt(oAct),fmt(nAct)],
+    ["Charging all on public DC, AED",fmt(r10(sDc)),fmt(r10(oDc)),fmt(r10(nDc))],
+    ["Cayenne Turbo-class on Super 98, AED",fmt(r10(sC)),fmt(r10(oC)),fmt(r10(nC))],
+    ["Lexus LX 570 on Special 95, AED",fmt(r10(sL)),fmt(r10(oL)),fmt(r10(nL))],
+    ["Saving vs Cayenne Turbo-class, AED",fmt(r10(sC-sHome)),fmt(r10(oC-oAct)),fmt(r10(nC-nAct))],
+    ["Saving vs LX 570, AED",fmt(r10(sL-sHome)),fmt(r10(oL-oAct)),fmt(r10(nL-nAct))],
+    ["CO2 avoided vs Cayenne Turbo-class, kg",fmt(r10(sCo[0])),fmt(r10(oCo[0])),fmt(r10(nCo[0]))],
+    ["CO2 avoided vs LX 570, kg",fmt(r10(sCo[1])),fmt(r10(oCo[1])),fmt(r10(nCo[1]))]
+  ];
+  document.getElementById("monthBody").innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join("");
+}
+
+function evCost(){
+  const seg=document.getElementById("srcSeg");seg.innerHTML="";
+  for(const k of ["home","ac","dc"]){const b=document.createElement("button");b.type="button";b.textContent=RATES[k].short;b.setAttribute("aria-pressed",k===src?"true":"false");b.addEventListener("click",()=>{src=k;evCost()});seg.appendChild(b)}
+  const r=RATES[src],me=mEff();
+  const ev100=me/r.loss*r.rate,evThu=chargeCost(NOV.kwh,r),evMon=chargeCost(MONTH.kwh,r);
+  const pMon=PETROL.map(p=>p.lp*p.price*MONTH.km/100),sv=pMon.map(x=>x-evMon);
+  document.getElementById("costCap").textContent="Per 100 km and per month use your September: 3,000 km on about 650 kWh, or "+me.toFixed(1)+" kWh per 100 km, at December pump prices. November uses the measured 1,097 km and 237.2 kWh at November pump prices. No DC receipts came through, so its real cost, about AED 105, assumes all home charging. October cost about AED 233 with two ADNOC DC top-ups. Charging includes losses of 10% on AC and 5% on DC. Petrol uses the two benchmarks above.";
+  const rows=[["ZEEKR, "+r.name,ev100,evThu,evMon,true]].concat(PETROL.map((p,i)=>[p.name,p.lp*p.price,NOV.km/100*p.lp*p.nov,pMon[i],false]));
+  document.getElementById("costBody").innerHTML=rows.map(x=>'<tr><td'+(x[4]?' class="ev"':'')+'>'+x[0]+'</td><td>'+x[1].toFixed(2)+'</td><td>'+x[2].toFixed(2)+'</td><td>'+fmt(x[3])+'</td></tr>').join("");
+  document.getElementById("costNote").textContent=r.lead+" saves about AED "+fmt(r10(sv[0]))+" a month against a Cayenne Turbo-class car and AED "+fmt(r10(sv[1]))+" against the LX 570, or AED "+fmt(r100(sv[0]*12))+" to "+fmt(r100(sv[1]*12))+" a year, on a September-sized month at today's prices. December's 88-fil petrol cut takes about AED "+r5(-MONTH.km/100*PETROL[0].lp*PETROL[0].chg)+" to "+r5(-MONTH.km/100*PETROL[1].lp*PETROL[1].chg)+" a month off those cars on that distance, while charging rates did not change.";
+}
+
+function evRender(){evScatter();evSplit();evMonth();evCost()}
+const ec1=document.getElementById("ec1");
+ec1.addEventListener("click",e=>{const r=ec1.getBoundingClientRect(),vx=(e.clientX-r.left)/r.width*DE.W,vy=(e.clientY-r.top)/r.height*DE.H;let best=null,bd=Infinity;for(const p of evPts){const dd=(p.px-vx)*(p.px-vx)+(p.py-vy)*(p.py-vy);if(dd<bd){bd=dd;best=p}}if(best){evSel=best.id;evScatter()}});
+ec1.addEventListener("keydown",e=>{const ids=PTS.map(t=>t.id);let i=ids.indexOf(evSel);if(e.key==="ArrowLeft"){i=Math.max(0,i-1)}else if(e.key==="ArrowRight"){i=Math.min(ids.length-1,i+1)}else{return}evSel=ids[i];evScatter();e.preventDefault()});
+evRender();
+
+/* View switch, remembered per viewer */
+const VIEWS=["ev","vs","fuel"];
+function showView(v){
+  for(const k of VIEWS){document.getElementById("view-"+k).hidden=(k!==v)}
+  document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v?"true":"false"));
+  try{localStorage.setItem("dashViewV2",v)}catch(err){}
+}
+document.querySelectorAll("#views button").forEach(b=>b.addEventListener("click",()=>{showView(b.dataset.view);window.scrollTo(0,0)}));
+let startView="vs";
+try{const s=localStorage.getItem("dashViewV2");if(s&&VIEWS.indexOf(s)>-1)startView=s}catch(err){}
+showView(startView);
+</script>
+</body>
+</html>
